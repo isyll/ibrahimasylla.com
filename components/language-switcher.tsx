@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { LocaleFlag } from "@/components/icons";
 import type { Locale } from "@/i18n/config";
 import { localeNames, locales } from "@/i18n/config";
 import { cn } from "@/lib/utils";
@@ -13,34 +12,32 @@ export function LanguageSwitcher({
   label: string;
 }) {
   return (
-    <nav aria-label={label} className="flex items-center gap-2.5">
-      {locales.map((value) => {
-        const active = value === locale;
-        return (
-          <Link
-            key={value}
-            href={`/${value}`}
-            hrefLang={value}
-            aria-current={active ? "true" : undefined}
-            title={localeNames[value]}
-            className={cn(
-              "relative flex items-center transition-opacity",
-              active ? "opacity-100" : "opacity-40 hover:opacity-100",
-            )}
-          >
-            <span className="sr-only">{localeNames[value]}</span>
-            <span className="block h-3.5 overflow-hidden rounded-[3px] ring-1 ring-border">
-              <LocaleFlag locale={value} className="block h-full w-auto" />
-            </span>
-            {active && (
-              <span
-                aria-hidden="true"
-                className="absolute -bottom-1.5 left-1/2 h-0.5 w-3.5 -translate-x-1/2 rounded-full bg-brand"
-              />
-            )}
-          </Link>
-        );
-      })}
+    <nav aria-label={label}>
+      <ul className="flex items-center font-mono text-xs">
+        {locales.map((value) => {
+          const active = value === locale;
+          return (
+            <li key={value}>
+              <Link
+                href={`/${value}`}
+                hrefLang={value}
+                lang={value}
+                aria-current={active ? "page" : undefined}
+                title={localeNames[value]}
+                className={cn(
+                  "inline-flex h-9 items-center rounded-md px-2 tracking-[0.08em] uppercase transition-colors",
+                  active
+                    ? "text-foreground"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                )}
+              >
+                <span aria-hidden="true">{value}</span>
+                <span className="sr-only">{localeNames[value]}</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
     </nav>
   );
 }

@@ -4,36 +4,60 @@ import type { TechKey } from "./tech";
 
 export interface SkillGroup {
   label: Localized;
+  note?: Localized;
   items: TechKey[];
 }
 
 export const skillGroups: SkillGroup[] = [
   {
-    label: { en: "Languages", fr: "Langages" },
-    items: ["typescript", "javascript", "go", "java", "dart", "python"],
+    label: { en: "Mobile", fr: "Mobile" },
+    note: {
+      en: "Android and iOS apps, one codebase.",
+      fr: "Applications Android et iOS, un seul code.",
+    },
+    items: ["flutter", "dart", "android", "ios"],
   },
   {
-    label: { en: "Frontend & mobile", fr: "Frontend & mobile" },
-    items: ["react", "nextjs", "angular", "tailwind", "flutter"],
+    label: { en: "Web", fr: "Web" },
+    items: ["nextjs", "react", "typescript", "angular", "tailwind"],
   },
   {
-    label: { en: "Backend", fr: "Backend" },
+    label: { en: "Back end", fr: "Back-end" },
     items: [
+      "go",
       "gin",
-      "gorm",
-      "huma",
       "springboot",
+      "java",
       "nodejs",
-      "laravel",
-      "symfony",
+      "express",
       "django",
+      "laravel",
+      "rest",
+      "grpc",
     ],
   },
   {
-    label: {
-      en: "Data & infrastructure",
-      fr: "Données & infrastructure",
+    label: { en: "Data", fr: "Données" },
+    note: {
+      en: "Data modeling, indexing, query optimization.",
+      fr: "Modélisation, indexation, optimisation de requêtes.",
     },
-    items: ["postgresql", "redis", "docker", "grpc", "rest", "networks", "git"],
+    items: ["postgresql", "mysql", "redis"],
+  },
+  {
+    label: { en: "Delivery", fr: "Livraison" },
+    note: {
+      en: "Including the review of AI-generated code.",
+      fr: "Y compris la revue du code généré par IA.",
+    },
+    items: ["tests", "review", "githubactions", "docker", "git"],
+  },
+  {
+    label: { en: "Systems", fr: "Systèmes" },
+    note: {
+      en: "Active Directory, DNS, DHCP, GPO.",
+      fr: "Active Directory, DNS, DHCP, GPO.",
+    },
+    items: ["linux", "nginx", "apache", "windowsServer", "tcpip"],
   },
 ];

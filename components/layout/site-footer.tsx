@@ -1,8 +1,7 @@
 import { ArrowUp } from "@phosphor-icons/react/dist/ssr";
 
-import { Monogram } from "@/components/brand/monogram";
-import { SocialIcon } from "@/components/icons";
-import { siteConfig, socialLinks } from "@/config/site";
+import { Mark } from "@/components/brand/mark";
+import { siteConfig } from "@/config/site";
 import type { Dictionary } from "@/i18n/get-dictionary";
 
 import { Container } from "./container";
@@ -12,40 +11,32 @@ export function SiteFooter({ dict }: { dict: Dictionary }) {
 
   return (
     <footer className="border-t">
-      <Container className="flex flex-col gap-8 py-10 sm:flex-row sm:items-end sm:justify-between">
-        <div className="flex items-start gap-4">
-          <Monogram className="mt-0.5 size-8 shrink-0" />
-          <div>
-            <p className="text-sm">{dict.footer.colophon}</p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              {dict.footer.typefaces}
-            </p>
-            <p className="mt-1 font-mono text-xs text-muted-foreground">
-              © {year} {siteConfig.name}. {dict.footer.rights}
+      <Container className="flex flex-col gap-6 py-8 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-3">
+          <Mark className="size-8" />
+          <div className="text-sm">
+            <p>{dict.footer.colophon}</p>
+            <p className="text-muted-foreground">
+              {dict.footer.typefaces}{" "}
+              <a
+                href={siteConfig.source}
+                target="_blank"
+                rel="noopener"
+                className="link text-foreground hover:text-brand"
+              >
+                {dict.footer.source}
+              </a>
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-5">
-          <ul className="flex items-center gap-4">
-            {socialLinks.map((link) => (
-              <li key={link.key}>
-                <a
-                  href={link.href}
-                  aria-label={link.label}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="text-muted-foreground transition-colors hover:text-brand"
-                >
-                  <SocialIcon name={link.key} className="size-4" />
-                </a>
-              </li>
-            ))}
-          </ul>
-          <span aria-hidden="true" className="h-4 w-px bg-border" />
+        <div className="flex items-center justify-between gap-6 font-mono text-xs text-muted-foreground sm:justify-end">
+          <p>
+            © {year} {siteConfig.name}. {dict.footer.rights}
+          </p>
           <a
             href="#top"
-            className="inline-flex items-center gap-1 font-mono text-xs tracking-wide text-muted-foreground uppercase transition-colors hover:text-foreground"
+            className="inline-flex items-center gap-1 tracking-[0.08em] uppercase transition-colors hover:text-foreground"
           >
             {dict.footer.backToTop}
             <ArrowUp aria-hidden="true" className="size-3.5" />

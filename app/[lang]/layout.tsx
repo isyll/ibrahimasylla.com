@@ -5,10 +5,9 @@ import { Document } from "@/components/document";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { siteConfig } from "@/config/site";
 import { isLocale, localeMeta, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { baseMetadata, baseViewport } from "@/lib/metadata";
+import { baseViewport, localeMetadata } from "@/lib/metadata";
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -24,37 +23,7 @@ export async function generateMetadata({
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
   const { lang } = await params;
-  if (!isLocale(lang)) return {};
-
-  const dict = getDictionary(lang);
-  const path = `/${lang}`;
-
-  return {
-    ...baseMetadata,
-    title: dict.meta.title,
-    description: dict.meta.description,
-    alternates: {
-      canonical: path,
-      languages: { en: "/en", fr: "/fr", "x-default": "/en" },
-    },
-    openGraph: {
-      type: "website",
-      siteName: siteConfig.name,
-      url: `${siteConfig.url}${path}`,
-      title: dict.meta.title,
-      description: dict.meta.description,
-      locale: localeMeta[lang].ogLocale,
-      alternateLocale: locales
-        .filter((value) => value !== lang)
-        .map((value) => localeMeta[value].ogLocale),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: dict.meta.title,
-      description: dict.meta.description,
-      creator: siteConfig.twitterHandle,
-    },
-  };
+  return isLocale(lang) ? localeMetadata(lang) : {};
 }
 
 export default async function LocaleLayout({

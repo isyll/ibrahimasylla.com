@@ -1,12 +1,12 @@
 "use client";
 
-import { List } from "@phosphor-icons/react/dist/ssr";
+import { List, X } from "@phosphor-icons/react/dist/ssr";
 import { useEffect, useRef } from "react";
 
-export interface NavItem {
-  href: string;
-  label: string;
-}
+import { cn } from "@/lib/utils";
+
+import type { NavItem } from "./nav-links";
+import { useActiveSection } from "./nav-links";
 
 export function MobileNav({
   items,
@@ -18,6 +18,7 @@ export function MobileNav({
   menuLabel: string;
 }) {
   const details = useRef<HTMLDetailsElement>(null);
+  const active = useActiveSection(items);
 
   useEffect(() => {
     const close = () => details.current?.removeAttribute("open");
@@ -37,29 +38,43 @@ export function MobileNav({
   }, []);
 
   return (
-    <details ref={details} className="relative md:hidden">
+    <details ref={details} className="group relative md:hidden">
       <summary
         aria-label={menuLabel}
-        className="flex size-8 cursor-pointer list-none items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground [&::-webkit-details-marker]:hidden"
+        className="flex size-9 cursor-pointer list-none items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground [&::-webkit-details-marker]:hidden"
       >
-        <List aria-hidden="true" weight="light" className="size-5" />
+        <List aria-hidden="true" className="size-5 group-open:hidden" />
+        <X aria-hidden="true" className="hidden size-5 group-open:block" />
       </summary>
       <nav
         aria-label={label}
-        className="absolute top-10 right-0 w-48 rounded-lg border bg-surface p-2 shadow-sm"
+        className="menu-panel absolute top-11 right-0 w-56 rounded-lg border bg-surface p-1.5 shadow-lg shadow-black/5"
       >
         <ul>
-          {items.map((item) => (
-            <li key={item.href}>
-              <a
-                href={item.href}
-                onClick={() => details.current?.removeAttribute("open")}
-                className="block rounded-md px-3 py-2 font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase transition-colors hover:bg-muted hover:text-foreground"
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
+          {items.map((item) => {
+            const current = active === item.href.slice(1);
+            return (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  aria-current={current ? "location" : undefined}
+                  onClick={() => details.current?.removeAttribute("open")}
+                  className={cn(
+                    "flex items-center justify-between rounded-md px-3 py-2.5 transition-colors hover:bg-muted",
+                    current ? "text-foreground" : "text-muted-foreground",
+                  )}
+                >
+                  {item.label}
+                  {current ? (
+                    <span
+                      aria-hidden="true"
+                      className="size-1.5 rounded-full bg-brand"
+                    />
+                  ) : null}
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </nav>
     </details>

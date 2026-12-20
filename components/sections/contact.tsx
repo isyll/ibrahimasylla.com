@@ -1,8 +1,12 @@
-import { ArrowUpRight, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
-import Image from "next/image";
+import {
+  ArrowUpRight,
+  DownloadSimple,
+  FilePdf,
+} from "@phosphor-icons/react/dist/ssr";
 
+import { CopyButton } from "@/components/copy-button";
 import { SocialIcon } from "@/components/icons";
-import { Section } from "@/components/layout/section";
+import { Row, Section } from "@/components/layout/section";
 import { siteConfig, socialLinks } from "@/config/site";
 import type { Dictionary } from "@/i18n/get-dictionary";
 
@@ -10,52 +14,101 @@ export function Contact({ dict }: { dict: Dictionary }) {
   return (
     <Section
       id="contact"
+      index="06"
       title={dict.contact.title}
-      icon={
-        <EnvelopeSimple aria-hidden="true" weight="light" className="size-7" />
-      }
+      lead={dict.contact.lead}
+      last
     >
-      <div className="grid gap-12 sm:grid-cols-[1fr_auto] sm:items-end">
-        <div>
+      <Row
+        node="latest"
+        nodeY="calc(clamp(1.75rem, 5.5vw, 3.25rem) * 0.625 - 0.34375rem)"
+      >
+        <div className="flex flex-wrap items-center gap-2">
           <a
             href={`mailto:${siteConfig.email}`}
-            className="group inline-flex flex-wrap items-center gap-3 font-display text-3xl tracking-tight underline decoration-border underline-offset-8 transition-colors hover:decoration-brand sm:text-5xl"
+            className="link text-[clamp(1.75rem,5.5vw,3.25rem)] leading-tight font-semibold tracking-tight break-all hover:text-brand"
           >
             {siteConfig.email}
-            <ArrowUpRight
-              aria-hidden="true"
-              className="size-6 text-brand transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:size-8"
-            />
           </a>
-
-          <ul className="mt-10 flex flex-wrap gap-3">
-            {socialLinks.map((link) => (
-              <li key={link.key}>
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm text-muted-foreground transition-colors hover:border-brand hover:text-brand"
-                >
-                  <SocialIcon name={link.key} className="size-4" />
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <figure className="w-44 max-w-full sm:w-52">
-          <Image
-            src="/images/horizon.webp"
-            alt={dict.contact.horizonAlt}
-            width={460}
-            height={460}
-            sizes="13rem"
-            className="aspect-square w-full rounded-sm bg-muted object-cover"
+          <CopyButton
+            value={siteConfig.email}
+            label={dict.contact.copy}
+            copiedLabel={dict.contact.copied}
+            className="border bg-surface text-muted-foreground hover:border-brand hover:text-brand"
           />
-        </figure>
-      </div>
+        </div>
+      </Row>
+
+      <Row className="mt-12">
+        <div className="grid gap-10 sm:grid-cols-2">
+          <div>
+            <h3 className="eyebrow">{dict.contact.resumes}</h3>
+            <ul className="mt-3 divide-y border-y">
+              {siteConfig.resumes.map((resume) => (
+                <li key={resume.language}>
+                  <a
+                    href={resume.href}
+                    download={resume.filename}
+                    type="application/pdf"
+                    hrefLang={resume.language}
+                    className="group flex items-center gap-3 py-3 transition-colors hover:text-brand"
+                  >
+                    <FilePdf
+                      aria-hidden="true"
+                      className="size-5 text-muted-foreground group-hover:text-brand"
+                    />
+                    <span className="flex-1">
+                      {
+                        dict.contact.resumeLanguages[
+                          resume.language as keyof typeof dict.contact.resumeLanguages
+                        ]
+                      }
+                    </span>
+                    <span className="font-mono text-xs text-muted-foreground">
+                      PDF
+                    </span>
+                    <DownloadSimple
+                      aria-hidden="true"
+                      className="size-4 text-muted-foreground transition-transform group-hover:translate-y-0.5 group-hover:text-brand"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="eyebrow">{dict.contact.elsewhere}</h3>
+            <ul className="mt-3 divide-y border-y">
+              {socialLinks.map((link) => (
+                <li key={link.key}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener me"
+                    className="group flex items-center gap-3 py-3 transition-colors hover:text-brand"
+                  >
+                    <SocialIcon
+                      name={link.key}
+                      className="size-4 text-muted-foreground group-hover:text-brand"
+                    />
+                    <span className="flex-1">{link.label}</span>
+                    <span className="hidden min-w-0 truncate font-mono text-xs text-muted-foreground lg:inline">
+                      {link.href
+                        .replace(/^https:\/\/(www\.)?/, "")
+                        .replace(/\/$/, "")}
+                    </span>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Row>
     </Section>
   );
 }

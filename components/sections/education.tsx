@@ -1,6 +1,4 @@
-import { GraduationCap } from "@phosphor-icons/react/dist/ssr";
-
-import { Section } from "@/components/layout/section";
+import { Row, Section } from "@/components/layout/section";
 import { education } from "@/content/education";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
@@ -14,31 +12,25 @@ export function Education({
   dict: Dictionary;
 }) {
   return (
-    <Section
-      id="education"
-      title={dict.education.title}
-      icon={
-        <GraduationCap aria-hidden="true" weight="light" className="size-7" />
-      }
-    >
-      <ul className="divide-y border-y">
-        {education.map((item) => (
-          <li
-            key={item.degree.en}
-            className="grid gap-x-8 gap-y-1 py-5 sm:grid-cols-[9rem_1fr]"
-          >
-            <span className="font-mono text-xs text-muted-foreground tabular-nums sm:pt-1">
-              {pick(item.period, locale)}
-            </span>
-            <div>
-              <p className="font-medium">{pick(item.degree, locale)}</p>
-              <p className="mt-0.5 text-sm text-muted-foreground">
-                {item.school}
+    <Section id="education" index="05" title={dict.education.title}>
+      <ol className="space-y-7">
+        {education.map((item, index) => (
+          <li key={item.degree.en}>
+            <Row
+              node="item"
+              delay={index * 0.04}
+              aside={<p className="eyebrow">{item.period}</p>}
+            >
+              <h3 className="text-lg leading-7 font-semibold">
+                {pick(item.degree, locale)}
+              </h3>
+              <p className="text-muted-foreground">
+                {pick(item.school, locale)}
               </p>
-            </div>
+            </Row>
           </li>
         ))}
-      </ul>
+      </ol>
     </Section>
   );
 }

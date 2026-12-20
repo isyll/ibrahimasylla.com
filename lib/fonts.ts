@@ -1,16 +1,8 @@
-import { Hanken_Grotesk, JetBrains_Mono, Newsreader } from "next/font/google";
+import { JetBrains_Mono, Source_Sans_3 } from "next/font/google";
 
-const sans = Hanken_Grotesk({
+const sans = Source_Sans_3({
   subsets: ["latin"],
-  variable: "--font-hanken",
-  display: "swap",
-});
-
-const display = Newsreader({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
-  variable: "--font-newsreader",
+  variable: "--font-source-sans",
   display: "swap",
 });
 
@@ -20,4 +12,4 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-export const fontVariables = `${sans.variable} ${display.variable} ${mono.variable}`;
+export const fontVariables = `${sans.variable} ${mono.variable}`;

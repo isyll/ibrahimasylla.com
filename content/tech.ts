@@ -1,6 +1,9 @@
 import type { SimpleIcon } from "simple-icons";
 import {
+  siAndroid,
   siAngular,
+  siApache,
+  siApple,
   siDart,
   siDjango,
   siDocker,
@@ -8,18 +11,20 @@ import {
   siFlutter,
   siGin,
   siGit,
+  siGithubactions,
   siGo,
-  siJavascript,
   siLaravel,
+  siLinux,
+  siMysql,
   siNextdotjs,
+  siNginx,
   siNodedotjs,
   siOpenjdk,
   siPostgresql,
-  siPython,
   siReact,
   siRedis,
-  siRedux,
   siSpringboot,
+  siStrapi,
   siSymfony,
   siTailwindcss,
   siTypescript,
@@ -28,7 +33,8 @@ import {
 
 import type { Localized } from "@/i18n/localized";
 
-export type TechGlyph = "api" | "network" | "orm" | "framework" | "rpc";
+export type TechGlyph =
+  "api" | "rpc" | "tests" | "review" | "network" | "windows";
 
 export interface Tech {
   label: Localized | string;
@@ -37,38 +43,47 @@ export interface Tech {
 }
 
 export const tech = {
-  typescript: { label: "TypeScript", icon: siTypescript },
-  javascript: { label: "JavaScript", icon: siJavascript },
-  java: { label: "Java", icon: siOpenjdk },
-  go: { label: "Go", icon: siGo },
+  flutter: { label: "Flutter", icon: siFlutter },
   dart: { label: "Dart", icon: siDart },
-  python: { label: "Python", icon: siPython },
-  react: { label: "React", icon: siReact },
+  android: { label: "Android", icon: siAndroid },
+  ios: { label: "iOS", icon: siApple },
   nextjs: { label: "Next.js", icon: siNextdotjs },
+  react: { label: "React", icon: siReact },
+  typescript: { label: "TypeScript", icon: siTypescript },
   angular: { label: "Angular", icon: siAngular },
   tailwind: { label: "Tailwind CSS", icon: siTailwindcss },
-  redux: { label: "Redux", icon: siRedux },
-  nodejs: { label: "Node.js", icon: siNodedotjs },
-  express: { label: "Express.js", icon: siExpress },
+  go: { label: "Go", icon: siGo },
   gin: { label: "Gin", icon: siGin },
-  gorm: { label: "GORM", glyph: "orm" },
-  huma: { label: "Huma v2", glyph: "framework" },
   springboot: { label: "Spring Boot", icon: siSpringboot },
+  java: { label: "Java", icon: siOpenjdk },
+  nodejs: { label: "Node.js", icon: siNodedotjs },
+  express: { label: "Express", icon: siExpress },
+  django: { label: "Django", icon: siDjango },
   laravel: { label: "Laravel", icon: siLaravel },
   symfony: { label: "Symfony", icon: siSymfony },
-  django: { label: "Django", icon: siDjango },
+  strapi: { label: "Strapi", icon: siStrapi },
   wordpress: { label: "WordPress", icon: siWordpress },
-  flutter: { label: "Flutter", icon: siFlutter },
-  postgresql: { label: "PostgreSQL", icon: siPostgresql },
-  redis: { label: "Redis", icon: siRedis },
-  docker: { label: "Docker", icon: siDocker },
+  rest: { label: { en: "REST APIs", fr: "API REST" }, glyph: "api" },
   grpc: { label: "gRPC", glyph: "rpc" },
+  postgresql: { label: "PostgreSQL", icon: siPostgresql },
+  mysql: { label: "MySQL", icon: siMysql },
+  redis: { label: "Redis", icon: siRedis },
+  githubactions: { label: "GitHub Actions", icon: siGithubactions },
+  docker: { label: "Docker", icon: siDocker },
   git: { label: "Git", icon: siGit },
-  rest: { label: "REST APIs", glyph: "api" },
-  networks: {
-    label: { en: "Networks & systems", fr: "Réseaux & systèmes" },
-    glyph: "network",
+  tests: {
+    label: { en: "Automated tests", fr: "Tests automatisés" },
+    glyph: "tests",
   },
+  review: {
+    label: { en: "Code review", fr: "Revue de code" },
+    glyph: "review",
+  },
+  linux: { label: "Linux", icon: siLinux },
+  nginx: { label: "Nginx", icon: siNginx },
+  apache: { label: "Apache", icon: siApache },
+  windowsServer: { label: "Windows Server", glyph: "windows" },
+  tcpip: { label: "TCP/IP", glyph: "network" },
 } satisfies Record<string, Tech>;
 
 export type TechKey = keyof typeof tech;

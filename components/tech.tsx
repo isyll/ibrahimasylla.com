@@ -1,11 +1,13 @@
 import {
   ArrowsLeftRight,
-  BracketsCurly,
-  Database,
+  GitPullRequest,
   Graph,
   Plugs,
+  TestTube,
+  WindowsLogo,
 } from "@phosphor-icons/react/dist/ssr";
 import type { ComponentType } from "react";
+
 import type { TechGlyph, TechKey } from "@/content/tech";
 import { tech } from "@/content/tech";
 import type { Locale } from "@/i18n/config";
@@ -14,13 +16,18 @@ import { cn } from "@/lib/utils";
 
 const glyphs: Record<
   TechGlyph,
-  ComponentType<{ className?: string; weight?: "light"; "aria-hidden"?: true }>
+  ComponentType<{
+    className?: string;
+    weight?: "regular";
+    "aria-hidden"?: true;
+  }>
 > = {
   api: ArrowsLeftRight,
-  network: Graph,
-  orm: Database,
-  framework: BracketsCurly,
   rpc: Plugs,
+  tests: TestTube,
+  review: GitPullRequest,
+  network: Graph,
+  windows: WindowsLogo,
 };
 
 export function techLabel(key: TechKey, locale: Locale): string {
@@ -54,7 +61,7 @@ export function TechIcon({
   return (
     <Glyph
       aria-hidden
-      weight="light"
+      weight="regular"
       className={cn("size-4 shrink-0", className)}
     />
   );
@@ -72,12 +79,32 @@ export function TechChip({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border bg-surface px-2.5 py-1 text-xs text-muted-foreground",
+        "inline-flex items-center gap-1.5 rounded-md border bg-surface px-2 py-1 font-mono text-[0.6875rem] text-muted-foreground",
         className,
       )}
     >
-      <TechIcon name={name} className="size-3.5 text-foreground/80" />
+      <TechIcon name={name} className="size-3.5 text-foreground/75" />
       {techLabel(name, locale)}
     </span>
+  );
+}
+
+export function TechList({
+  items,
+  locale,
+  className,
+}: {
+  items: TechKey[];
+  locale: Locale;
+  className?: string;
+}) {
+  return (
+    <ul className={cn("flex flex-wrap gap-1.5", className)}>
+      {items.map((key) => (
+        <li key={key}>
+          <TechChip name={key} locale={locale} />
+        </li>
+      ))}
+    </ul>
   );
 }

@@ -1,6 +1,4 @@
-import { Stack as StackIcon } from "@phosphor-icons/react/dist/ssr";
-
-import { Section } from "@/components/layout/section";
+import { Row, Section } from "@/components/layout/section";
 import { TechIcon, techLabel } from "@/components/tech";
 import { skillGroups } from "@/content/skills";
 import type { Locale } from "@/i18n/config";
@@ -9,29 +7,35 @@ import { pick } from "@/i18n/localized";
 
 export function Stack({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
-    <Section
-      id="stack"
-      title={dict.stack.title}
-      icon={<StackIcon aria-hidden="true" weight="light" className="size-7" />}
-    >
-      <div className="grid gap-4 sm:grid-cols-2">
-        {skillGroups.map((group) => (
-          <section
+    <Section id="stack" index="04" title={dict.stack.title}>
+      <div className="space-y-8 md:space-y-6">
+        {skillGroups.map((group, index) => (
+          <Row
             key={group.label.en}
-            className="rounded-lg border bg-surface p-5"
+            delay={index * 0.04}
+            aside={
+              <h3 className="eyebrow text-foreground">
+                {pick(group.label, locale)}
+              </h3>
+            }
           >
-            <h3 className="font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase">
-              {pick(group.label, locale)}
-            </h3>
-            <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3.5">
+            <ul className="flex flex-wrap gap-2">
               {group.items.map((key) => (
-                <li key={key} className="flex items-center gap-2.5 text-sm">
-                  <TechIcon name={key} className="size-5 text-foreground/80" />
+                <li
+                  key={key}
+                  className="inline-flex h-9 items-center gap-2 rounded-md border bg-surface px-3 text-[0.9375rem] transition-colors hover:border-strong"
+                >
+                  <TechIcon name={key} className="size-4 text-foreground/80" />
                   {techLabel(key, locale)}
                 </li>
               ))}
             </ul>
-          </section>
+            {group.note ? (
+              <p className="mt-2 text-sm text-muted-foreground">
+                {pick(group.note, locale)}
+              </p>
+            ) : null}
+          </Row>
         ))}
       </div>
     </Section>

@@ -17,12 +17,15 @@ export function ThemeToggle({ label }: { label: string }) {
     <button
       type="button"
       aria-label={label}
+      title={label}
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="inline-flex size-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+      className="inline-flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
     >
       {mounted ? (
-        <Icon aria-hidden="true" weight="light" className="size-5" />
-      ) : null}
+        <Icon aria-hidden="true" className="size-[1.125rem]" />
+      ) : (
+        <span className="size-[1.125rem]" />
+      )}
     </button>
   );
 }

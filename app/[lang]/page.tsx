@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 
-import { About } from "@/components/sections/about";
+import { RevealOnScroll } from "@/components/reveal";
+import { Approach } from "@/components/sections/approach";
 import { Contact } from "@/components/sections/contact";
 import { Education } from "@/components/sections/education";
 import { Experience } from "@/components/sections/experience";
@@ -23,12 +24,13 @@ export default async function HomePage({
   return (
     <>
       <Hero locale={lang} dict={dict} />
-      <About locale={lang} dict={dict} />
+      <Approach locale={lang} dict={dict} />
       <Experience locale={lang} dict={dict} />
       <Work locale={lang} dict={dict} />
       <Stack locale={lang} dict={dict} />
       <Education locale={lang} dict={dict} />
       <Contact dict={dict} />
+      <RevealOnScroll key={lang} />
     </>
   );
 }

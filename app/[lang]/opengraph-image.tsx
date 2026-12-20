@@ -8,20 +8,29 @@ import { isLocale, locales } from "@/i18n/config";
 import { pick } from "@/i18n/localized";
 
 export const dynamic = "force-static";
-export const alt = "Ibrahima Sylla";
+export const alt = "Ibrahima Sylla, Software Engineer · Mobile & Web";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const fontFile = (style: "normal" | "italic") =>
+const fontFile = (weight: 400 | 600) =>
   path.join(
     process.cwd(),
-    "node_modules/@fontsource/newsreader/files",
-    `newsreader-latin-400-${style}.woff`,
+    "node_modules/@fontsource/source-sans-3/files",
+    `source-sans-3-latin-${weight}-normal.woff`,
   );
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
+
+const colors = {
+  background: "#0b1220",
+  foreground: "#e6ebef",
+  muted: "#94a3b0",
+  border: "#1f2b3d",
+  teal: "#3bb3bc",
+  orange: "#f08a4b",
+};
 
 export default async function OpengraphImage({
   params,
@@ -30,14 +39,13 @@ export default async function OpengraphImage({
 }) {
   const { lang } = await params;
   const locale = isLocale(lang) ? lang : "en";
-  const [regular, italic, portrait] = await Promise.all([
-    readFile(fontFile("normal")),
-    readFile(fontFile("italic")),
-    readFile(path.join(process.cwd(), "public/images/portrait.jpg")),
+  const [regular, semibold, portrait] = await Promise.all([
+    readFile(fontFile(400)),
+    readFile(fontFile(600)),
+    readFile(path.join(process.cwd(), "public", siteConfig.portrait)),
   ]);
   const portraitSrc = `data:image/jpeg;base64,${portrait.toString("base64")}`;
   const domain = siteConfig.url.replace(/^https?:\/\/(www\.)?/, "");
-  const [first, ...rest] = siteConfig.name.split(" ");
 
   return new ImageResponse(
     <div
@@ -46,12 +54,59 @@ export default async function OpengraphImage({
         width: "100%",
         display: "flex",
         position: "relative",
-        backgroundColor: "#0a111a",
-        color: "#efede7",
-        fontFamily: "Newsreader",
-        padding: 80,
+        backgroundColor: colors.background,
+        color: colors.foreground,
+        fontFamily: "Source Sans 3",
+        padding: "72px 80px 64px 132px",
       }}
     >
+      <div
+        style={{
+          position: "absolute",
+          display: "flex",
+          left: 80,
+          top: 0,
+          bottom: 0,
+          width: 2,
+          backgroundColor: colors.border,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          display: "flex",
+          left: 80,
+          top: 0,
+          height: 370,
+          width: 2,
+          backgroundColor: colors.teal,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          display: "flex",
+          left: 72,
+          top: 108,
+          width: 18,
+          height: 18,
+          borderRadius: 999,
+          backgroundColor: colors.orange,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          display: "flex",
+          left: 74,
+          top: 364,
+          width: 14,
+          height: 14,
+          borderRadius: 999,
+          backgroundColor: colors.teal,
+        }}
+      />
+
       <div
         style={{
           display: "flex",
@@ -60,48 +115,41 @@ export default async function OpengraphImage({
           flex: 1,
         }}
       >
-        <svg width="56" height="56" viewBox="0 0 32 32">
-          <title>Ibrahima Sylla</title>
-          <defs>
-            <clipPath id="disc">
-              <circle cx="16" cy="16" r="16" />
-            </clipPath>
-          </defs>
-          <circle cx="16" cy="16" r="16" fill="#223149" />
-          <path
-            clipPath="url(#disc)"
-            d="M0 23C8 19.5 17 19.5 32 24.5V32H0Z"
-            fill="#c6803c"
-          />
-          <path
-            d="M18.5 5Q19.5 11.5 26 12.5Q19.5 13.5 18.5 20Q17.5 13.5 11 12.5Q17.5 11.5 18.5 5Z"
-            fill="#f7f6f1"
-          />
-        </svg>
-
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div
             style={{
               display: "flex",
               flexDirection: "column",
-              fontSize: 132,
-              lineHeight: 0.92,
+              fontSize: 118,
+              fontWeight: 600,
+              lineHeight: 0.95,
               letterSpacing: -4,
             }}
           >
-            <div style={{ display: "flex" }}>{first}</div>
-            <div style={{ display: "flex" }}>{rest.join(" ")}</div>
+            <div style={{ display: "flex" }}>{siteConfig.givenName}</div>
+            <div style={{ display: "flex" }}>{siteConfig.familyName}</div>
           </div>
           <div
             style={{
               display: "flex",
-              marginTop: 32,
-              fontSize: 46,
-              fontStyle: "italic",
-              color: "#76bbe2",
+              marginTop: 30,
+              fontSize: 30,
+              letterSpacing: 3,
+              textTransform: "uppercase",
+              color: colors.teal,
             }}
           >
             {pick(siteConfig.role, locale)}
+          </div>
+          <div
+            style={{
+              display: "flex",
+              marginTop: 18,
+              fontSize: 30,
+              color: colors.muted,
+            }}
+          >
+            Flutter · Next.js · Go · Spring Boot · Node.js
           </div>
         </div>
 
@@ -109,12 +157,11 @@ export default async function OpengraphImage({
           style={{
             display: "flex",
             fontSize: 24,
-            letterSpacing: 4,
-            textTransform: "uppercase",
-            color: "#8d97a6",
+            letterSpacing: 2,
+            color: colors.muted,
           }}
         >
-          {pick(siteConfig.location, locale)} · {domain}
+          {domain} · {pick(siteConfig.location, locale)}
         </div>
       </div>
 
@@ -122,40 +169,43 @@ export default async function OpengraphImage({
         style={{
           display: "flex",
           position: "relative",
-          width: 360,
-          height: 450,
-          marginTop: 22,
-          marginRight: 14,
+          alignSelf: "center",
+          marginTop: -40,
+          width: 344,
+          height: 344,
+          padding: 10,
+          borderRadius: 999,
+          border: `2px solid ${colors.teal}`,
         }}
       >
+        {/* biome-ignore lint/performance/noImgElement: ImageResponse renders plain img elements. */}
+        <img
+          src={portraitSrc}
+          width={320}
+          height={320}
+          alt=""
+          style={{ borderRadius: 999, objectFit: "cover" }}
+        />
         <div
           style={{
             position: "absolute",
             display: "flex",
-            top: 14,
-            left: 14,
-            width: 360,
-            height: 450,
-            border: "2px solid #76bbe2",
-            borderRadius: 4,
-            opacity: 0.6,
+            top: 40,
+            right: 22,
+            width: 30,
+            height: 30,
+            borderRadius: 999,
+            backgroundColor: colors.orange,
+            border: `6px solid ${colors.background}`,
           }}
-        />
-        {/* biome-ignore lint/performance/noImgElement: ImageResponse renders plain img elements. */}
-        <img
-          src={portraitSrc}
-          width={360}
-          height={450}
-          alt=""
-          style={{ borderRadius: 4, objectFit: "cover", objectPosition: "top" }}
         />
       </div>
     </div>,
     {
       ...size,
       fonts: [
-        { name: "Newsreader", data: regular, style: "normal", weight: 400 },
-        { name: "Newsreader", data: italic, style: "italic", weight: 400 },
+        { name: "Source Sans 3", data: regular, style: "normal", weight: 400 },
+        { name: "Source Sans 3", data: semibold, style: "normal", weight: 600 },
       ],
     },
   );

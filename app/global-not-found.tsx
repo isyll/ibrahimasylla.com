@@ -20,7 +20,7 @@ export default function GlobalNotFound() {
             return (
               <div key={locale} lang={locale}>
                 <p className="font-mono text-sm text-muted-foreground">404</p>
-                <h1 className="mt-3 font-display text-3xl tracking-tight">
+                <h1 className="mt-3 text-3xl font-semibold tracking-tight">
                   {dict.notFound.title}
                 </h1>
                 <p className="mt-3 text-muted-foreground">
@@ -29,7 +29,7 @@ export default function GlobalNotFound() {
                 <Link
                   href={`/${locale}`}
                   hrefLang={locale}
-                  className="mt-6 inline-flex h-10 items-center rounded-full bg-foreground px-5 text-sm font-medium text-background transition-opacity hover:opacity-85"
+                  className="mt-6 inline-flex h-10 items-center rounded-md bg-foreground px-4 text-sm font-medium text-background transition-colors hover:bg-brand hover:text-brand-foreground"
                 >
                   {dict.notFound.home} · {localeNames[locale]}
                 </Link>
