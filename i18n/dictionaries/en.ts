@@ -1,6 +1,8 @@
 export const en = {
   nav: {
     label: "Sections",
+    menu: "Menu",
+    home: "Home",
     experience: "Experience",
     work: "Projects",
     skills: "Skills",
@@ -11,7 +13,18 @@ export const en = {
     intro:
       "I build mobile and web applications, mostly with Flutter and Next.js, and Go, Spring Boot or Node.js on the server. I started out in network and systems administration.",
     portraitAlt: "Ibrahima Sylla",
-    resume: "Résumé (PDF)",
+    resume: "Download résumé",
+    contact: "Contact",
+    facts: {
+      based: "Based in",
+      basedValue: "Dakar, Senegal",
+      main: "Mobile & web",
+      mainValue: "Flutter, Next.js",
+      server: "Server side",
+      serverValue: "Go, Spring Boot, Node.js",
+      languages: "Languages",
+      languagesValue: "French, Wolof, English",
+    },
   },
   experience: {
     title: "Experience",
@@ -22,21 +35,23 @@ export const en = {
   },
   skills: {
     title: "Skills",
-    languages: "Languages",
-    languagesValue: "French, Wolof, English",
   },
   education: {
     title: "Education",
   },
   contact: {
     title: "Contact",
-    email: "Email",
+    lead: "For a position, a freelance project or a question, email is the quickest way to reach me.",
+    copy: "Copy",
+    copied: "Copied",
     resume: "Résumé",
     resumeLanguages: {
       fr: "French",
       en: "English",
     },
-    profiles: "Profiles",
+  },
+  footer: {
+    backToTop: "Back to top",
   },
   language: {
     label: "Language",

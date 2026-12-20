@@ -8,8 +8,7 @@ site built with Next.js and exported as plain HTML. Live at
 
 ## Overview
 
-A plain single-page site: experience, projects, skills, education and
-contact, in one column.
+A single-page site: experience, projects, skills, education and contact.
 
 - **Fully static**: exported to HTML/CSS/JS (`output: "export"`), deployable
   anywhere, with no server runtime.
@@ -30,6 +29,7 @@ contact, in one column.
 | Framework       | Next.js 16 (App Router, static export)                         |
 | Language        | TypeScript 7 (strict)                                          |
 | Styling         | Tailwind CSS v4                                                |
+| Icons           | Lucide (interface), Simple Icons (brand logos)                 |
 | Analytics       | Vercel Analytics & Speed Insights, Google Analytics (optional) |
 | Tooling         | Biome, cspell, markdownlint, Vitest                            |
 | Package manager | pnpm 12 on Node 26 (LTS)                                       |
@@ -100,13 +100,15 @@ by Git hooks (Husky, commitlint, lint-staged).
 - **Bilingual by construction**: every user-facing string lives in
   `i18n/dictionaries/{en,fr}.ts` or as a `Localized<T>` value in `content/`.
   `en.ts` is the typed source of truth; `fr.ts` must match its shape.
-- **Server components only**: the page ships no client-side React code of
-  its own.
+- **Server components by default**: `"use client"` only for the header
+  navigation and the copy button.
 - **Static-export safe**: no server actions or runtime APIs; routes that
   generate files use `export const dynamic = "force-static"`.
-- **Design**: white background, dark text, one link color, no animation.
-- **Favicon**: the `terminal` icon from [Lucide](https://lucide.dev)
-  (ISC License).
+- **Design**: light theme only, system font, one teal accent.
+- **Motion**: a few CSS animations (hero reveal, timeline filled on scroll,
+  hover states), all disabled under `prefers-reduced-motion`.
+- **Favicon**: the `terminal` glyph from [Lucide](https://lucide.dev)
+  (ISC License) on a teal tile.
 
 ## Deployment
 

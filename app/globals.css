@@ -6,18 +6,31 @@
     sans-serif;
 
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
-  --color-link: var(--link);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-signal: var(--signal);
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #1c1c1c;
-  --muted-foreground: #5f6368;
-  --border: #e4e4e4;
-  --link: #0b6e78;
+  --background: #f7f7f4;
+  --surface: #ffffff;
+  --foreground: #15191d;
+  --muted: #efefea;
+  --muted-foreground: #5c656d;
+  --border: #e2e2dc;
+  --brand: #0e7c86;
+  --brand-strong: #0a5f67;
+  --brand-soft: #e6f2f2;
+  --signal: #e07a3f;
+  --header: 4rem;
   color-scheme: light;
 }
 
@@ -29,39 +42,295 @@
   html {
     font-family: var(--font-sans);
     -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header) + 1rem);
   }
 
   body {
     background: var(--background);
     color: var(--foreground);
-    line-height: 1.6;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
   }
 
-  a {
-    color: var(--link);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.15em;
-  }
-
-  a:hover {
-    text-decoration-thickness: 2px;
+  ::selection {
+    background: var(--brand);
+    color: #fff;
   }
 
   :focus-visible {
-    outline: 2px solid var(--link);
-    outline-offset: 2px;
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Inline text link: the underline grows from the left on hover. */
+.link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 0.35s var(--ease-out-quint);
+}
+
+.link:hover,
+.link:focus-visible {
+  background-size: 100% 1px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--muted);
+  padding: 0.125rem 0.625rem;
+  font-size: 0.8125rem;
+  line-height: 1.5rem;
+  color: var(--foreground);
+}
+
+/* Arrow icons nudge towards where the link goes. */
+.nudge {
+  transition: transform 0.3s var(--ease-out-quint);
+}
+
+.group:hover .nudge,
+.group:focus-visible .nudge {
+  transform: translate(2px, -2px);
+}
+
+.group:hover .nudge-down,
+.group:focus-visible .nudge-down {
+  transform: translateY(2px);
+}
+
+/* Header: gains a hairline and a soft shadow once the page scrolls. */
+.site-header {
+  box-shadow: 0 1px 0 transparent;
+}
+
+@supports (animation-timeline: scroll()) {
+  .site-header {
+    animation: header-lift linear both;
+    animation-timeline: scroll();
+    animation-range: 0 6rem;
+  }
+}
+
+@keyframes header-lift {
+  to {
+    background-color: rgb(255 255 255 / 0.86);
+    box-shadow:
+      0 1px 0 var(--border),
+      0 8px 24px -18px rgb(21 25 29 / 0.35);
+  }
+}
+
+/* Active section in the navigation. */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.75rem 0.35rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--brand);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-out-quint);
+}
+
+.nav-link[aria-current="true"],
+.nav-link:hover {
+  color: var(--foreground);
+}
+
+.nav-link[aria-current="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Hero: the name rises out of a mask, the portrait opens like a shutter. */
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.mask > span {
+  display: block;
+}
+
+.shutter {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mask > span {
+    animation: rise-in 1s var(--ease-out-quint) both;
+    animation-delay: var(--delay, 0s);
+  }
+
+  .fade-in {
+    animation: fade-in 0.9s ease-out both;
+    animation-delay: var(--delay, 0s);
+  }
+
+  .shutter {
+    animation: shutter 1.2s var(--ease-out-quint) both;
+    animation-delay: 0.1s;
+  }
+
+  .shutter img {
+    animation: settle 1.6s var(--ease-out-quint) both;
+    animation-delay: 0.1s;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes shutter {
+  from {
+    clip-path: inset(100% 0 0 0 round 1.75rem);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 1.75rem);
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.12);
+  }
+}
+
+/* Section title rule: drawn as the heading scrolls into view. */
+.rule {
+  transform-origin: left;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rule {
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 35%;
+    }
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Experience timeline: the line fills as you read through it. */
+.timeline-fill {
+  transform-origin: top;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .timeline {
+      view-timeline-name: --timeline;
+    }
+
+    .timeline-fill {
+      animation: fill linear both;
+      animation-timeline: --timeline;
+      animation-range: entry 50% exit 50%;
+    }
+  }
+}
+
+@keyframes fill {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* Cards lift slightly under the pointer. */
+.card {
+  border-radius: 1.25rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition:
+    transform 0.4s var(--ease-out-quint),
+    box-shadow 0.4s var(--ease-out-quint),
+    border-color 0.4s var(--ease-out-quint);
+}
+
+.card-hover:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--brand) 35%, var(--border));
+  box-shadow: 0 18px 40px -28px rgb(10 95 103 / 0.45);
+}
+
+/* Mobile menu: animates its height with a grid row. */
+@layer components {
+  .menu-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s var(--ease-out-quint);
+  }
+
+  .menu-panel[data-open="true"] {
+    grid-template-rows: 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .menu-panel > div {
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .nudge,
+  .card,
+  .nav-link::after,
+  .menu-panel {
+    transition: none;
+  }
+
+  .card-hover:hover,
+  .group:hover .nudge {
+    transform: none;
   }
 }
 
 @media print {
-  header,
-  footer {
+  .site-header {
     display: none;
   }
 
-  a {
-    color: inherit;
-    text-decoration: none;
+  body {
+    background: #fff;
+  }
+
+  .card {
+    break-inside: avoid;
+    box-shadow: none;
   }
 }

@@ -29,7 +29,7 @@ export default function GlobalNotFound() {
                 <Link
                   href={`/${locale}`}
                   hrefLang={locale}
-                  className="mt-4 inline-block"
+                  className="mt-6 inline-flex h-11 items-center rounded-full bg-foreground px-5 text-sm font-medium text-white transition-colors hover:bg-brand-strong"
                 >
                   {dict.notFound.home} · {localeNames[locale]}
                 </Link>

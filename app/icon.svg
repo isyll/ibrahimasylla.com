@@ -1,6 +1,9 @@
-<!-- "terminal" icon from Lucide (https://lucide.dev), ISC License -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 2 20 20" fill="none" stroke="#1c1c1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<!-- "terminal" glyph from Lucide (https://lucide.dev), ISC License -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
   <title>Ibrahima Sylla</title>
-  <path d="M12 19h8" />
-  <path d="m4 17 6-6-6-6" />
+  <rect width="24" height="24" rx="5" fill="#0e7c86" />
+  <g transform="translate(12 12) scale(0.66) translate(-12 -12)" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19h8" />
+    <path d="m4 17 6-6-6-6" />
+  </g>
 </svg>

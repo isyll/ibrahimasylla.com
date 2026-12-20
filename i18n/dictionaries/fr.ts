@@ -3,6 +3,8 @@ import type { Dictionary } from "./en";
 export const fr: Dictionary = {
   nav: {
     label: "Sections",
+    menu: "Menu",
+    home: "Accueil",
     experience: "Expérience",
     work: "Projets",
     skills: "Compétences",
@@ -13,7 +15,18 @@ export const fr: Dictionary = {
     intro:
       "Je développe des applications mobiles et web, surtout en Flutter et Next.js, avec Go, Spring Boot ou Node.js côté serveur. J’ai commencé par l’administration réseaux et systèmes.",
     portraitAlt: "Ibrahima Sylla",
-    resume: "CV (PDF)",
+    resume: "Télécharger le CV",
+    contact: "Contact",
+    facts: {
+      based: "Basé à",
+      basedValue: "Dakar, Sénégal",
+      main: "Mobile et web",
+      mainValue: "Flutter, Next.js",
+      server: "Côté serveur",
+      serverValue: "Go, Spring Boot, Node.js",
+      languages: "Langues",
+      languagesValue: "Français, wolof, anglais",
+    },
   },
   experience: {
     title: "Expérience",
@@ -24,21 +37,23 @@ export const fr: Dictionary = {
   },
   skills: {
     title: "Compétences",
-    languages: "Langues",
-    languagesValue: "Français, wolof, anglais",
   },
   education: {
     title: "Formation",
   },
   contact: {
     title: "Contact",
-    email: "E-mail",
+    lead: "Pour un poste, une mission ou une question, le plus simple est de m’écrire.",
+    copy: "Copier",
+    copied: "Copié",
     resume: "CV",
     resumeLanguages: {
       fr: "Français",
       en: "Anglais",
     },
-    profiles: "Profils",
+  },
+  footer: {
+    backToTop: "Haut de page",
   },
   language: {
     label: "Langue",

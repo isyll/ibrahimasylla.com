@@ -12,20 +12,21 @@ export function Education({
   dict: Dictionary;
 }) {
   return (
-    <Section id="education" title={dict.education.title}>
-      <ul className="space-y-3">
+    <Section
+      id="education"
+      title={dict.education.title}
+      className="pt-0 md:pt-0"
+    >
+      <ul className="grid gap-5 md:grid-cols-2">
         {education.map((item) => (
-          <li
-            key={item.degree.en}
-            className="sm:flex sm:items-baseline sm:justify-between sm:gap-4"
-          >
-            <span>
-              <span className="font-medium">{pick(item.degree, locale)}</span>,{" "}
+          <li key={item.degree.en} className="card p-6">
+            <p className="text-sm font-medium text-brand">{item.period}</p>
+            <h3 className="mt-2 text-lg leading-snug font-semibold">
+              {pick(item.degree, locale)}
+            </h3>
+            <p className="mt-1 text-muted-foreground">
               {pick(item.school, locale)}
-            </span>
-            <span className="block text-sm text-muted-foreground sm:shrink-0">
-              {item.period}
-            </span>
+            </p>
           </li>
         ))}
       </ul>

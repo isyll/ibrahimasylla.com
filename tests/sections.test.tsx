@@ -27,9 +27,6 @@ describe.each(locales)("sections (%s)", (locale) => {
     const resume = screen.getByRole("link", { name: dict.hero.resume });
     expect(resume).toHaveAttribute("href", resumeFor(locale).href);
     expect(resume).toHaveAttribute("download", resumeFor(locale).filename);
-    expect(
-      screen.getByRole("link", { name: siteConfig.email }),
-    ).toHaveAttribute("href", `mailto:${siteConfig.email}`);
   });
 
   it("Experience lists every position", () => {
@@ -56,12 +53,11 @@ describe.each(locales)("sections (%s)", (locale) => {
     }
   });
 
-  it("Skills lists every group and the spoken languages", () => {
+  it("Skills lists every group", () => {
     render(<Skills locale={locale} dict={dict} />);
     for (const group of skillGroups) {
       expect(screen.getByText(group.label[locale])).toBeInTheDocument();
     }
-    expect(screen.getByText(dict.skills.languagesValue)).toBeInTheDocument();
   });
 
   it("Education lists every degree", () => {

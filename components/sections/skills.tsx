@@ -1,5 +1,3 @@
-import { Fragment } from "react";
-
 import { Section } from "@/components/layout/section";
 import { skillGroups } from "@/content/skills";
 import type { Locale } from "@/i18n/config";
@@ -9,24 +7,27 @@ import { pick } from "@/i18n/localized";
 export function Skills({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
     <Section id="skills" title={dict.skills.title}>
-      <dl className="grid gap-x-6 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-y-2">
+      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {skillGroups.map((group) => (
-          <Fragment key={group.label.en}>
-            <dt className="font-medium">{pick(group.label, locale)}</dt>
-            <dd className="mb-3 sm:mb-0">
-              {pick(group.items, locale).join(", ")}
-              {group.note ? (
-                <span className="text-muted-foreground">
-                  {" "}
-                  ({pick(group.note, locale)})
-                </span>
-              ) : null}
-            </dd>
-          </Fragment>
+          <li key={group.label.en} className="card p-6">
+            <h3 className="text-lg font-semibold">
+              {pick(group.label, locale)}
+            </h3>
+            {group.note ? (
+              <p className="mt-1 text-sm text-muted-foreground">
+                {pick(group.note, locale)}
+              </p>
+            ) : null}
+            <ul className="mt-4 flex flex-wrap gap-1.5">
+              {pick(group.items, locale).map((item) => (
+                <li key={item} className="tag">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </li>
         ))}
-        <dt className="font-medium">{dict.skills.languages}</dt>
-        <dd>{dict.skills.languagesValue}</dd>
-      </dl>
+      </ul>
     </Section>
   );
 }
