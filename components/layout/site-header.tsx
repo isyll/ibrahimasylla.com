@@ -1,16 +1,8 @@
-import Link from "next/link";
-
-import { Mark } from "@/components/brand/mark";
 import { LanguageSwitcher } from "@/components/language-switcher";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { siteConfig } from "@/config/site";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 
 import { Container } from "./container";
-import { MobileNav } from "./mobile-nav";
-import type { NavItem } from "./nav-links";
-import { NavLinks } from "./nav-links";
 
 export function SiteHeader({
   locale,
@@ -19,40 +11,32 @@ export function SiteHeader({
   locale: Locale;
   dict: Dictionary;
 }) {
-  const items: NavItem[] = [
-    { href: "#approach", label: dict.nav.approach },
+  const items = [
     { href: "#experience", label: dict.nav.experience },
     { href: "#work", label: dict.nav.work },
-    { href: "#stack", label: dict.nav.stack },
+    { href: "#skills", label: dict.nav.skills },
+    { href: "#education", label: dict.nav.education },
     { href: "#contact", label: dict.nav.contact },
   ];
 
   return (
-    <header className="site-header sticky top-0 z-50 bg-background">
-      <Container className="flex h-16 items-center justify-between gap-4">
-        <Link
-          href={`/${locale}`}
-          aria-label={`${siteConfig.name}, ${dict.nav.home}`}
-          className="inline-flex items-center gap-2.5"
-        >
-          <Mark className="size-7" />
-          <span className="font-semibold tracking-tight max-[22rem]:hidden">
-            {siteConfig.name}
-          </span>
-        </Link>
-
-        <NavLinks items={items} label={dict.nav.label} />
-
-        <div className="flex items-center gap-1.5">
-          <LanguageSwitcher locale={locale} label={dict.language.label} />
-          <span aria-hidden="true" className="mx-1 h-4 w-px bg-border" />
-          <ThemeToggle label={dict.theme.label} />
-          <MobileNav
-            items={items}
-            label={dict.nav.label}
-            menuLabel={dict.nav.menu}
-          />
-        </div>
+    <header className="border-b text-sm">
+      <Container className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3">
+        <nav aria-label={dict.nav.label}>
+          <ul className="flex flex-wrap gap-x-4 gap-y-1">
+            {items.map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  className="text-foreground no-underline hover:underline"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <LanguageSwitcher locale={locale} label={dict.language.label} />
       </Container>
     </header>
   );

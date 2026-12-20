@@ -1,114 +1,43 @@
-import {
-  ArrowUpRight,
-  DownloadSimple,
-  FilePdf,
-} from "@phosphor-icons/react/dist/ssr";
-
-import { CopyButton } from "@/components/copy-button";
-import { SocialIcon } from "@/components/icons";
-import { Row, Section } from "@/components/layout/section";
+import { Section } from "@/components/layout/section";
 import { siteConfig, socialLinks } from "@/config/site";
 import type { Dictionary } from "@/i18n/get-dictionary";
 
 export function Contact({ dict }: { dict: Dictionary }) {
   return (
-    <Section
-      id="contact"
-      index="06"
-      title={dict.contact.title}
-      lead={dict.contact.lead}
-      last
-    >
-      <Row
-        node="latest"
-        nodeY="calc(clamp(1.75rem, 5.5vw, 3.25rem) * 0.625 - 0.34375rem)"
-      >
-        <div className="flex flex-wrap items-center gap-2">
-          <a
-            href={`mailto:${siteConfig.email}`}
-            className="link text-[clamp(1.75rem,5.5vw,3.25rem)] leading-tight font-semibold tracking-tight break-all hover:text-brand"
-          >
-            {siteConfig.email}
-          </a>
-          <CopyButton
-            value={siteConfig.email}
-            label={dict.contact.copy}
-            copiedLabel={dict.contact.copied}
-            className="border bg-surface text-muted-foreground hover:border-brand hover:text-brand"
-          />
-        </div>
-      </Row>
-
-      <Row className="mt-12">
-        <div className="grid gap-10 sm:grid-cols-2">
-          <div>
-            <h3 className="eyebrow">{dict.contact.resumes}</h3>
-            <ul className="mt-3 divide-y border-y">
-              {siteConfig.resumes.map((resume) => (
-                <li key={resume.language}>
-                  <a
-                    href={resume.href}
-                    download={resume.filename}
-                    type="application/pdf"
-                    hrefLang={resume.language}
-                    className="group flex items-center gap-3 py-3 transition-colors hover:text-brand"
-                  >
-                    <FilePdf
-                      aria-hidden="true"
-                      className="size-5 text-muted-foreground group-hover:text-brand"
-                    />
-                    <span className="flex-1">
-                      {
-                        dict.contact.resumeLanguages[
-                          resume.language as keyof typeof dict.contact.resumeLanguages
-                        ]
-                      }
-                    </span>
-                    <span className="font-mono text-xs text-muted-foreground">
-                      PDF
-                    </span>
-                    <DownloadSimple
-                      aria-hidden="true"
-                      className="size-4 text-muted-foreground transition-transform group-hover:translate-y-0.5 group-hover:text-brand"
-                    />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="eyebrow">{dict.contact.elsewhere}</h3>
-            <ul className="mt-3 divide-y border-y">
-              {socialLinks.map((link) => (
-                <li key={link.key}>
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener me"
-                    className="group flex items-center gap-3 py-3 transition-colors hover:text-brand"
-                  >
-                    <SocialIcon
-                      name={link.key}
-                      className="size-4 text-muted-foreground group-hover:text-brand"
-                    />
-                    <span className="flex-1">{link.label}</span>
-                    <span className="hidden min-w-0 truncate font-mono text-xs text-muted-foreground lg:inline">
-                      {link.href
-                        .replace(/^https:\/\/(www\.)?/, "")
-                        .replace(/\/$/, "")}
-                    </span>
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand"
-                    />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </Row>
+    <Section id="contact" title={dict.contact.title}>
+      <dl className="grid gap-x-6 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-y-2">
+        <dt className="font-medium">{dict.contact.email}</dt>
+        <dd className="mb-3 sm:mb-0">
+          <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+        </dd>
+        <dt className="font-medium">{dict.contact.resume}</dt>
+        <dd className="mb-3 sm:mb-0">
+          {siteConfig.resumes.map((resume, index) => (
+            <span key={resume.href}>
+              {index > 0 ? " · " : null}
+              <a href={resume.href} download={resume.filename}>
+                {
+                  dict.contact.resumeLanguages[
+                    resume.language as keyof typeof dict.contact.resumeLanguages
+                  ]
+                }
+              </a>
+            </span>
+          ))}{" "}
+          <span className="text-muted-foreground">(PDF)</span>
+        </dd>
+        <dt className="font-medium">{dict.contact.profiles}</dt>
+        <dd>
+          {socialLinks.map((link, index) => (
+            <span key={link.key}>
+              {index > 0 ? " · " : null}
+              <a href={link.href} rel="me">
+                {link.label}
+              </a>
+            </span>
+          ))}
+        </dd>
+      </dl>
     </Section>
   );
 }

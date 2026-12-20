@@ -1,7 +1,5 @@
 import type { Localized } from "@/i18n/localized";
 
-import type { TechKey } from "./tech";
-
 export interface ExperienceProject {
   name: string;
   detail: Localized;
@@ -19,7 +17,7 @@ export interface Experience {
   context?: Localized;
   projects: ExperienceProject[];
   highlights: Localized<string[]>;
-  stack: TechKey[];
+  stack: string[];
 }
 
 export const experiences: Experience[] = [
@@ -77,13 +75,13 @@ export const experiences: Experience[] = [
       ],
     },
     stack: [
-      "flutter",
-      "nextjs",
-      "typescript",
-      "django",
-      "postgresql",
-      "docker",
-      "githubactions",
+      "Flutter",
+      "Next.js",
+      "TypeScript",
+      "Django",
+      "PostgreSQL",
+      "Docker",
+      "GitHub Actions",
     ],
   },
   {
@@ -118,7 +116,7 @@ export const experiences: Experience[] = [
         "Gabarits d’e-mails transactionnels avec React Email ; sites vitrines Next.js, Strapi et WordPress.",
       ],
     },
-    stack: ["nextjs", "react", "strapi", "wordpress"],
+    stack: ["Next.js", "React", "Strapi", "WordPress"],
   },
   {
     company: "KATI360",
@@ -155,7 +153,7 @@ export const experiences: Experience[] = [
       en: ["React interfaces, back end with Node.js and Express."],
       fr: ["Interfaces React, back-end Node.js et Express."],
     },
-    stack: ["react", "nodejs", "express", "laravel"],
+    stack: ["React", "Node.js", "Express", "Laravel"],
   },
   {
     company: "Groupe Sonatel",
@@ -179,6 +177,6 @@ export const experiences: Experience[] = [
         "Applications internes en architecture microservices REST, interfaces Angular.",
       ],
     },
-    stack: ["laravel", "symfony", "angular"],
+    stack: ["Laravel", "Symfony", "Angular"],
   },
 ];

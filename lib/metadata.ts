@@ -5,17 +5,11 @@ import type { Locale } from "@/i18n/config";
 import { localeMeta, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 
-export const themeColors = {
-  light: "#f5f6f4",
-  dark: "#0b1220",
-} as const;
+export const themeColor = "#ffffff";
 
 export const baseViewport: Viewport = {
-  colorScheme: "light dark",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: themeColors.light },
-    { media: "(prefers-color-scheme: dark)", color: themeColors.dark },
-  ],
+  colorScheme: "light",
+  themeColor,
 };
 
 export function localeMetadata(locale: Locale): Metadata {

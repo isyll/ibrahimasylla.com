@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<!-- "terminal" icon from Lucide (https://lucide.dev), ISC License -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 2 20 20" fill="none" stroke="#1c1c1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
   <title>Ibrahima Sylla</title>
-  <rect width="64" height="64" rx="15" fill="#0F1B2D" />
-  <path d="M24 13v38" stroke="#3BB3BC" stroke-width="4" stroke-linecap="round" />
-  <circle cx="24" cy="23" r="6.5" fill="#E07A3F" />
-  <circle cx="24" cy="42" r="4.5" fill="#3BB3BC" />
-  <path d="M35 23h16M35 42h11" stroke="#E6EBEF" stroke-width="4.5" stroke-linecap="round" />
+  <path d="M12 19h8" />
+  <path d="m4 17 6-6-6-6" />
 </svg>

@@ -1,21 +1,15 @@
 import { sameAs, siteConfig } from "@/config/site";
 import { education } from "@/content/education";
-import { featuredProject } from "@/content/projects";
 import { skillGroups } from "@/content/skills";
-import { tech } from "@/content/tech";
 import type { Locale } from "@/i18n/config";
 import { localeMeta } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { pick } from "@/i18n/localized";
 
 function knowsAbout(locale: Locale): string[] {
-  const labels = skillGroups
-    .flatMap((group) => group.items)
-    .map((key) => {
-      const { label } = tech[key];
-      return typeof label === "string" ? label : pick(label, locale);
-    });
-  return [...new Set(labels)];
+  return [
+    ...new Set(skillGroups.flatMap((group) => pick(group.items, locale))),
+  ];
 }
 
 export function buildJsonLd(locale: Locale) {
@@ -68,7 +62,7 @@ export function buildJsonLd(locale: Locale) {
           { "@type": "Language", name: "English", alternateName: "en" },
         ],
         alumniOf: schools,
-        sameAs: [...sameAs, featuredProject.packageUrl],
+        sameAs,
       },
       {
         "@type": "WebSite",

@@ -1,116 +1,65 @@
 import type { Localized } from "@/i18n/localized";
 
-import type { TechKey } from "./tech";
+export interface ProjectLink {
+  label: string;
+  href: string;
+}
 
 export interface Project {
   name: string;
-  url: string;
   year: string;
-  category: Localized;
   description: Localized;
-  stack: TechKey[];
+  links: ProjectLink[];
+  stack: string[];
 }
-
-export interface FeaturedProject extends Project {
-  packageUrl: string;
-  install: string;
-  facts: Localized<string[]>;
-  sample: {
-    file: string;
-    before: string;
-    after: string;
-  };
-}
-
-export const featuredProject: FeaturedProject = {
-  name: "dart_modernize",
-  url: "https://github.com/isyll/dart_modernize",
-  packageUrl: "https://pub.dev/packages/dart_modernize",
-  year: "2026",
-  category: { en: "Open source · CLI", fr: "Open source · CLI" },
-  description: {
-    en: "A command-line tool, published on pub.dev, that modernizes Dart and Flutter code without changing what it does.",
-    fr: "Un outil en ligne de commande, publié sur pub.dev, qui modernise du code Dart et Flutter sans changer son comportement.",
-  },
-  facts: {
-    en: [
-      "28 passes built on the official Dart analyzer",
-      "Any edit that introduces an error is rolled back",
-      "Project-wide check, backups and a --dry-run mode",
-    ],
-    fr: [
-      "28 passes fondées sur l’analyseur officiel de Dart",
-      "Toute modification qui introduit une erreur est annulée",
-      "Vérification du projet, sauvegardes et mode --dry-run",
-    ],
-  },
-  install: "dart pub global activate dart_modernize",
-  sample: {
-    file: "lib/shapes.dart",
-    before: `enum Shape { circle, square, triangle }
-
-String describe(Shape s) {
-  String label;
-  switch (s) {
-    case Shape.circle:
-      label = 'round';
-      break;
-    case Shape.square:
-    case Shape.triangle:
-      label = 'angular';
-      break;
-  }
-  return label;
-}
-
-String greet(String who) {
-  final msg = 'Hello, ' + who + '!';
-  return msg;
-}`,
-    after: `enum Shape { circle, square, triangle }
-
-String describe(Shape s) => switch (s) {
-  .circle => 'round',
-  .square || .triangle => 'angular',
-};
-
-String greet(String who) => 'Hello, $who!';`,
-  },
-  stack: ["dart", "flutter"],
-};
 
 export const projects: Project[] = [
   {
-    name: "ibrahimasylla.com",
-    url: "https://github.com/isyll/ibrahimasylla.com",
+    name: "dart_modernize",
     year: "2026",
-    category: { en: "Website", fr: "Site web" },
     description: {
-      en: "This site: static, bilingual, accessible, tested in CI.",
-      fr: "Ce site : statique, bilingue, accessible, testé en intégration continue.",
+      en: "Command-line tool that modernizes Dart and Flutter code without changing what it does. 28 passes built on the official Dart analyzer; any edit that introduces an error is rolled back.",
+      fr: "Outil en ligne de commande qui modernise du code Dart et Flutter sans changer son comportement. 28 passes basées sur l’analyseur officiel de Dart ; toute modification qui introduit une erreur est annulée.",
     },
-    stack: ["nextjs", "typescript", "tailwind"],
+    links: [
+      { label: "GitHub", href: "https://github.com/isyll/dart_modernize" },
+      { label: "pub.dev", href: "https://pub.dev/packages/dart_modernize" },
+    ],
+    stack: ["Dart"],
+  },
+  {
+    name: "VLSM Calculator",
+    year: "2024",
+    description: {
+      en: "IPv4 subnet planning with variable-length subnet masks.",
+      fr: "Plan d’adressage IPv4 par masques de sous-réseau de longueur variable.",
+    },
+    links: [
+      { label: "Site", href: "https://isyll.github.io/vlsmcalculator/" },
+      { label: "GitHub", href: "https://github.com/isyll/vlsmcalculator" },
+    ],
+    stack: ["React", "TypeScript"],
   },
   {
     name: "Wave",
-    url: "https://github.com/isyll/wave",
     year: "2024",
-    category: { en: "Mobile app", fr: "Application mobile" },
     description: {
       en: "A rebuild of the Wave money-transfer app in Flutter.",
       fr: "Reconstruction de l’application de transfert d’argent Wave en Flutter.",
     },
-    stack: ["flutter", "dart"],
+    links: [{ label: "GitHub", href: "https://github.com/isyll/wave" }],
+    stack: ["Flutter", "Dart"],
   },
   {
-    name: "VLSM Calculator",
-    url: "https://github.com/isyll/vlsmcalculator",
-    year: "2024",
-    category: { en: "Network tool", fr: "Outil réseau" },
+    name: "ibrahimasylla.com",
+    year: "2026",
     description: {
-      en: "IP address planning with variable-length subnet masks.",
-      fr: "Plan d’adressage IP par masques de sous-réseau de longueur variable.",
+      en: "This site. Static, bilingual, tested in CI.",
+      fr: "Ce site. Statique, bilingue, testé en intégration continue.",
     },
-    stack: ["react", "typescript"],
+    links: [
+      { label: "GitHub", href: "https://github.com/isyll/ibrahimasylla.com" },
+    ],
+    stack: ["Next.js", "TypeScript"],
   },
 ];

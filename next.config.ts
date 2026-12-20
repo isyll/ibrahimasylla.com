@@ -11,7 +11,6 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     globalNotFound: true,
-    optimizePackageImports: ["@phosphor-icons/react"],
   },
 };
 

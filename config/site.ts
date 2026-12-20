@@ -14,17 +14,12 @@ export const siteConfig = {
   name: "Ibrahima Sylla",
   givenName: "Ibrahima",
   familyName: "Sylla",
-  available: true,
   role: {
-    en: "Software Engineer · Mobile & Web",
-    fr: "Ingénieur logiciel · Mobile & Web",
+    en: "Software engineer, mobile and web",
+    fr: "Ingénieur logiciel, mobile et web",
   } as Localized,
   jobTitle: { en: "Software Engineer", fr: "Ingénieur logiciel" } as Localized,
   location: { en: "Dakar, Senegal", fr: "Dakar, Sénégal" } as Localized,
-  coordinates: {
-    en: "14°41′ N · 17°27′ W",
-    fr: "14°41′ N · 17°27′ O",
-  } as Localized,
   url: normalizeUrl(
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ibrahimasylla.com",
   ),

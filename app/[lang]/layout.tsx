@@ -43,7 +43,7 @@ export default async function LocaleLayout({
       <JsonLd locale={lang} />
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:rounded-md focus:border focus:bg-background focus:px-4 focus:py-2 focus:text-sm focus:shadow-sm"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-10 focus:bg-background focus:px-3 focus:py-2"
       >
         {dict.skipToContent}
       </a>
@@ -51,7 +51,7 @@ export default async function LocaleLayout({
       <main id="main" className="flex-1">
         {children}
       </main>
-      <SiteFooter dict={dict} />
+      <SiteFooter />
     </Document>
   );
 }

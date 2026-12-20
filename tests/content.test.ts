@@ -4,13 +4,10 @@ import { buildJsonLd } from "@/components/json-ld";
 import { siteConfig } from "@/config/site";
 import { education } from "@/content/education";
 import { experiences } from "@/content/experience";
-import { principles } from "@/content/principles";
-import { featuredProject, projects } from "@/content/projects";
+import { projects } from "@/content/projects";
 import { skillGroups } from "@/content/skills";
-import { tech } from "@/content/tech";
 import { locales } from "@/i18n/config";
 import { pick } from "@/i18n/localized";
-import { highlight } from "@/lib/highlight";
 
 describe("pick", () => {
   it("returns the value for the requested locale", () => {
@@ -41,40 +38,26 @@ describe("content integrity", () => {
     expect([...ends].sort().reverse()).toEqual(ends);
   });
 
-  it("projects link to absolute https URLs", () => {
-    for (const project of [featuredProject, ...projects]) {
-      expect(project.url).toMatch(/^https:\/\//);
+  it("projects have a description and absolute https links", () => {
+    for (const project of projects) {
+      expect(project.links.length).toBeGreaterThan(0);
+      for (const link of project.links) {
+        expect(link.href).toMatch(/^https:\/\//);
+      }
       for (const locale of locales) {
         expect(project.description[locale]).toBeTruthy();
-        expect(project.category[locale]).toBeTruthy();
       }
     }
-    expect(featuredProject.packageUrl).toMatch(/^https:\/\/pub\.dev\//);
   });
 
-  it("education, principles and skills are populated", () => {
+  it("education and skills are populated, without duplicates", () => {
     expect(education.length).toBeGreaterThan(0);
-    expect(principles).toHaveLength(4);
-    expect(skillGroups.every((group) => group.items.length > 0)).toBe(true);
-  });
-
-  it("every referenced technology is defined and has a visual", () => {
-    const used = [
-      ...experiences.flatMap((item) => item.stack),
-      ...featuredProject.stack,
-      ...projects.flatMap((project) => project.stack),
-      ...skillGroups.flatMap((group) => group.items),
-    ];
-    for (const key of used) {
-      expect(tech).toHaveProperty(key);
-      const entry: (typeof tech)[keyof typeof tech] = tech[key];
-      expect("icon" in entry || "glyph" in entry).toBe(true);
-    }
-  });
-
-  it("no technology is listed twice in the same group", () => {
     for (const group of skillGroups) {
-      expect(new Set(group.items).size).toBe(group.items.length);
+      for (const locale of locales) {
+        const items = group.items[locale];
+        expect(items.length).toBeGreaterThan(0);
+        expect(new Set(items).size).toBe(items.length);
+      }
     }
   });
 
@@ -86,38 +69,6 @@ describe("content integrity", () => {
       expect(resume?.href).toMatch(/^\/cv\/.+\.pdf$/);
       expect(resume?.filename).toMatch(/\.pdf$/);
     }
-  });
-});
-
-describe("highlight", () => {
-  it("keeps the source text intact", () => {
-    for (const code of [
-      featuredProject.sample.before,
-      featuredProject.sample.after,
-    ]) {
-      const rebuilt = highlight(code)
-        .map((line) => line.tokens.map((token) => token.text).join(""))
-        .join("\n");
-      expect(rebuilt).toBe(code);
-    }
-  });
-
-  it("classifies keywords, types, strings and interpolation", () => {
-    const [{ tokens }] = highlight("final msg = 'Hello, $who!';");
-    expect(tokens).toContainEqual({
-      kind: "keyword",
-      text: "final ",
-      column: 0,
-    });
-    expect(tokens).toContainEqual(
-      expect.objectContaining({ kind: "plain", text: "$who" }),
-    );
-    expect(tokens.some((token) => token.kind === "string")).toBe(true);
-    expect(highlight("String s")[0].tokens[0]).toEqual({
-      kind: "type",
-      text: "String ",
-      column: 0,
-    });
   });
 });
 
