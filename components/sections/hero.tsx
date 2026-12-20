@@ -1,81 +1,107 @@
-import { Download } from "lucide-react";
-import Image from "next/image";
-import type { CSSProperties } from "react";
+import { DownloadSimple, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
+import type { CSSProperties, ReactNode } from "react";
 
 import { SocialIcon } from "@/components/icons";
 import { Container } from "@/components/layout/container";
+import { TechIcon, techLabel } from "@/components/tech";
 import { resumeFor, siteConfig, socialLinks } from "@/config/site";
+import type { TechKey } from "@/content/tech";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { pick } from "@/i18n/localized";
 
 const delay = (seconds: number) =>
-  ({ "--delay": `${seconds}s` }) as CSSProperties;
+  ({ "--rise-delay": `${seconds}s` }) as CSSProperties;
+
+function Fact({ term, children }: { term: string; children: ReactNode }) {
+  return (
+    <div className="border-t pt-3">
+      <dt className="eyebrow">{term}</dt>
+      <dd className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.9375rem]">
+        {children}
+      </dd>
+    </div>
+  );
+}
+
+function TechInline({ items, locale }: { items: TechKey[]; locale: Locale }) {
+  return items.map((key) => (
+    <span key={key} className="inline-flex items-center gap-1.5">
+      <TechIcon name={key} className="size-3.5 text-muted-foreground" />
+      {techLabel(key, locale)}
+    </span>
+  ));
+}
 
 export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const resume = resumeFor(locale);
-  const { facts } = dict.hero;
-  const factList = [
-    { term: facts.based, value: facts.basedValue },
-    { term: facts.main, value: facts.mainValue },
-    { term: facts.server, value: facts.serverValue },
-    { term: facts.languages, value: facts.languagesValue },
-  ];
 
   return (
-    <section id="top" aria-labelledby="name" className="pt-8 pb-16 md:pt-16">
-      <Container>
-        <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_18rem] md:gap-12 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-20">
+    <section id="top" aria-label={siteConfig.name}>
+      <Container className="pt-10 pb-6 md:pt-20 md:pb-10">
+        <div>
           <div>
             <p
-              className="fade-in flex items-center gap-3 text-sm font-medium text-brand sm:text-base"
-              style={delay(0.2)}
+              className="rise flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase"
+              style={delay(0)}
             >
-              <span aria-hidden="true" className="h-px w-8 bg-brand" />
-              {pick(siteConfig.role, locale)}
+              <span>{pick(siteConfig.location, locale)}</span>
             </p>
 
-            <h1
-              id="name"
-              className="mt-5 text-[clamp(3rem,9vw,5.75rem)] leading-[0.95] font-bold tracking-[-0.035em]"
-            >
+            <h1 className="mt-6 text-[clamp(3rem,10vw,6.25rem)] leading-[0.92] font-semibold tracking-[-0.035em]">
               <span className="mask">
-                <span style={delay(0.1)}>{siteConfig.givenName}</span>
+                <span style={{ "--d": "0.05s" } as CSSProperties}>
+                  {siteConfig.givenName}
+                </span>
               </span>{" "}
               <span className="mask">
-                <span style={delay(0.2)}>{siteConfig.familyName}</span>
+                <span style={{ "--d": "0.15s" } as CSSProperties}>
+                  {siteConfig.familyName}
+                </span>
               </span>
             </h1>
 
             <p
-              className="fade-in mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl md:leading-relaxed"
-              style={delay(0.5)}
+              className="rise mt-5 font-mono text-sm tracking-[0.08em] text-brand uppercase sm:text-[0.9375rem]"
+              style={delay(0.12)}
             >
-              {dict.hero.intro}
+              {pick(siteConfig.role, locale)}
+            </p>
+
+            <p
+              className="rise mt-6 max-w-[40rem] text-lg leading-relaxed text-muted-foreground md:text-xl md:leading-relaxed"
+              style={delay(0.18)}
+            >
+              {dict.hero.statement}
             </p>
 
             <div
-              className="fade-in mt-8 flex flex-wrap items-center gap-3"
-              style={delay(0.65)}
+              className="rise mt-8 flex flex-wrap items-center gap-3"
+              style={delay(0.24)}
             >
               <a
                 href={resume.href}
                 download={resume.filename}
-                className="group inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-5 text-[0.9375rem] font-medium text-white transition-colors hover:bg-brand-strong"
+                type="application/pdf"
+                className="group inline-flex h-11 items-center gap-2.5 rounded-md bg-foreground px-4 text-sm font-medium text-background transition-colors hover:bg-brand hover:text-brand-foreground"
               >
-                <Download
+                <DownloadSimple
                   aria-hidden="true"
-                  className="nudge nudge-down size-4"
+                  className="size-4 transition-transform group-hover:translate-y-0.5"
                 />
                 {dict.hero.resume}
+                <span className="font-mono text-[0.6875rem] opacity-70">
+                  {dict.hero.resumeMeta}
+                </span>
               </a>
               <a
-                href="#contact"
-                className="inline-flex h-12 items-center rounded-full border border-foreground/15 bg-surface px-5 text-[0.9375rem] font-medium transition-colors hover:border-foreground/40"
+                href={`mailto:${siteConfig.email}`}
+                className="inline-flex h-11 items-center gap-2 rounded-md border bg-surface px-4 text-sm transition-colors hover:border-brand hover:text-brand"
               >
-                {dict.hero.contact}
+                <EnvelopeSimple aria-hidden="true" className="size-4" />
+                {siteConfig.email}
               </a>
-              <ul className="flex items-center">
+              <ul className="flex items-center gap-1">
                 {socialLinks.map((link) => (
                   <li key={link.key}>
                     <a
@@ -83,40 +109,34 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                       target="_blank"
                       rel="noopener me"
                       aria-label={link.label}
-                      className="inline-flex size-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                      className="inline-flex size-11 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                     >
-                      <SocialIcon name={link.key} className="size-[1.1rem]" />
+                      <SocialIcon name={link.key} className="size-[1.05rem]" />
                     </a>
                   </li>
                 ))}
               </ul>
             </div>
           </div>
-
-          <figure className="-order-1 md:order-none">
-            <div className="shutter relative aspect-square w-28 rounded-[1.75rem] bg-muted sm:w-36 md:aspect-[4/5] md:w-full">
-              <Image
-                src={siteConfig.portrait}
-                alt={dict.hero.portraitAlt}
-                fill
-                priority
-                sizes="(min-width: 1024px) 24rem, (min-width: 768px) 18rem, 9rem"
-                className="object-cover object-[50%_25%]"
-              />
-            </div>
-          </figure>
         </div>
 
         <dl
-          className="fade-in mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border bg-border md:mt-20 lg:grid-cols-4"
-          style={delay(0.8)}
+          className="rise mt-14 grid grid-cols-2 gap-x-6 gap-y-5 sm:gap-x-8 md:mt-20 lg:grid-cols-4"
+          style={delay(0.3)}
         >
-          {factList.map((fact) => (
-            <div key={fact.term} className="bg-surface p-5 md:p-6">
-              <dt className="text-sm text-muted-foreground">{fact.term}</dt>
-              <dd className="mt-1 font-medium">{fact.value}</dd>
-            </div>
-          ))}
+          <Fact term={dict.hero.facts.based}>{dict.hero.facts.basedValue}</Fact>
+          <Fact term={dict.hero.facts.main}>
+            <TechInline items={["flutter", "nextjs"]} locale={locale} />
+          </Fact>
+          <Fact term={dict.hero.facts.server}>
+            <TechInline
+              items={["go", "springboot", "nodejs"]}
+              locale={locale}
+            />
+          </Fact>
+          <Fact term={dict.hero.facts.languages}>
+            {dict.hero.facts.languagesValue}
+          </Fact>
         </dl>
       </Container>
     </section>

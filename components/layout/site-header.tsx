@@ -1,13 +1,13 @@
-import Link from "next/link";
-
-import { Logo } from "@/components/brand/logo";
+import { Mark } from "@/components/brand/mark";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { siteConfig } from "@/config/site";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 
 import { Container } from "./container";
-import { HeaderNav } from "./header-nav";
+import { MobileNav } from "./mobile-nav";
+import type { NavItem } from "./nav-links";
+import { NavLinks } from "./nav-links";
 
 export function SiteHeader({
   locale,
@@ -16,32 +16,38 @@ export function SiteHeader({
   locale: Locale;
   dict: Dictionary;
 }) {
-  const items = [
-    { id: "experience", label: dict.nav.experience },
-    { id: "work", label: dict.nav.work },
-    { id: "skills", label: dict.nav.skills },
-    { id: "education", label: dict.nav.education },
-    { id: "contact", label: dict.nav.contact },
+  const items: NavItem[] = [
+    { href: "#approach", label: dict.nav.approach },
+    { href: "#experience", label: dict.nav.experience },
+    { href: "#work", label: dict.nav.work },
+    { href: "#stack", label: dict.nav.stack },
+    { href: "#contact", label: dict.nav.contact },
   ];
 
   return (
-    <header className="site-header sticky top-0 z-50 bg-background/90 backdrop-blur-md">
+    <header className="site-header sticky top-0 z-50 bg-background">
       <Container className="flex h-16 items-center justify-between gap-4">
-        <Link
-          href={`/${locale}`}
+        <a
+          href="#top"
           aria-label={`${siteConfig.name}, ${dict.nav.home}`}
-          className="flex items-center gap-2.5 font-semibold tracking-tight"
+          className="inline-flex items-center gap-2.5"
         >
-          <Logo className="size-8" />
-          <span className="max-[22rem]:hidden">{siteConfig.name}</span>
-        </Link>
-        <HeaderNav
-          items={items}
-          label={dict.nav.label}
-          menuLabel={dict.nav.menu}
-        >
+          <Mark className="size-7" />
+          <span className="font-semibold tracking-tight max-[22rem]:hidden">
+            {siteConfig.name}
+          </span>
+        </a>
+
+        <NavLinks items={items} label={dict.nav.label} />
+
+        <div className="flex items-center gap-1.5">
           <LanguageSwitcher locale={locale} label={dict.language.label} />
-        </HeaderNav>
+          <MobileNav
+            items={items}
+            label={dict.nav.label}
+            menuLabel={dict.nav.menu}
+          />
+        </div>
       </Container>
     </header>
   );

@@ -1,15 +1,21 @@
 import { sameAs, siteConfig } from "@/config/site";
 import { education } from "@/content/education";
+import { featuredProject } from "@/content/projects";
 import { skillGroups } from "@/content/skills";
+import { tech } from "@/content/tech";
 import type { Locale } from "@/i18n/config";
 import { localeMeta } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { pick } from "@/i18n/localized";
 
 function knowsAbout(locale: Locale): string[] {
-  return [
-    ...new Set(skillGroups.flatMap((group) => pick(group.items, locale))),
-  ];
+  const labels = skillGroups
+    .flatMap((group) => group.items)
+    .map((key) => {
+      const { label } = tech[key];
+      return typeof label === "string" ? label : pick(label, locale);
+    });
+  return [...new Set(labels)];
 }
 
 export function buildJsonLd(locale: Locale) {
@@ -52,6 +58,7 @@ export function buildJsonLd(locale: Locale) {
         description: dict.meta.description,
         address: {
           "@type": "PostalAddress",
+          streetAddress: "Sicap Mbao",
           addressLocality: "Dakar",
           addressCountry: "SN",
         },
@@ -62,7 +69,7 @@ export function buildJsonLd(locale: Locale) {
           { "@type": "Language", name: "English", alternateName: "en" },
         ],
         alumniOf: schools,
-        sameAs,
+        sameAs: [...sameAs, featuredProject.packageUrl],
       },
       {
         "@type": "WebSite",

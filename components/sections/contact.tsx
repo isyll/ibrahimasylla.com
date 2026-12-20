@@ -1,103 +1,156 @@
-import { Download } from "lucide-react";
+import {
+  ArrowUpRight,
+  DownloadSimple,
+  FilePdf,
+} from "@phosphor-icons/react/dist/ssr";
+
+import Image from "next/image";
 
 import { CopyButton } from "@/components/copy-button";
 import { SocialIcon } from "@/components/icons";
-import { Container } from "@/components/layout/container";
+import { Row, Section } from "@/components/layout/section";
 import { siteConfig, socialLinks } from "@/config/site";
+import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
+import { pick } from "@/i18n/localized";
 
-export function Contact({ dict }: { dict: Dictionary }) {
+export function Contact({
+  locale,
+  dict,
+}: {
+  locale: Locale;
+  dict: Dictionary;
+}) {
   return (
-    <section
+    <Section
       id="contact"
-      aria-labelledby="contact-title"
-      className="pb-16 md:pb-24"
+      index="06"
+      title={dict.contact.title}
+      lead={dict.contact.lead}
+      last
     >
-      <Container>
-        <div className="relative overflow-hidden rounded-[2rem] bg-brand-strong px-6 py-12 text-white sm:px-10 md:px-14 md:py-16">
-          <svg
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            className="pointer-events-none absolute right-4 -bottom-10 size-64 text-white/[0.07] md:right-10 md:size-80"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M12 19h8" />
-            <path d="m4 17 6-6-6-6" />
-          </svg>
-
-          <div className="relative">
-            <h2
-              id="contact-title"
-              className="text-3xl font-bold tracking-tight md:text-5xl"
-            >
-              {dict.contact.title}
-            </h2>
-            <p className="mt-4 max-w-xl text-lg text-white/80">
-              {dict.contact.lead}
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="link text-xl font-semibold break-all sm:text-2xl md:text-3xl"
-              >
-                {siteConfig.email}
-              </a>
-              <CopyButton
-                value={siteConfig.email}
-                label={dict.contact.copy}
-                copiedLabel={dict.contact.copied}
-                className="bg-white/10 text-white hover:bg-white/20"
+      <Row className="mb-10">
+        <div className="flex items-center gap-5 sm:gap-6">
+          <figure className="relative shrink-0">
+            <div className="ring-in rounded-full p-1 ring-1 ring-brand/50">
+              <Image
+                src={siteConfig.portrait}
+                alt={dict.hero.portraitAlt}
+                width={960}
+                height={960}
+                sizes="8rem"
+                className="iris size-20 rounded-full bg-muted object-cover sm:size-28"
               />
             </div>
-
-            <div className="mt-10 flex flex-wrap items-center justify-between gap-6 border-t border-white/15 pt-8">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="mr-2 text-sm text-white/70">
-                  {dict.contact.resume}
-                </span>
-                {siteConfig.resumes.map((resume) => (
-                  <a
-                    key={resume.href}
-                    href={resume.href}
-                    download={resume.filename}
-                    className="group inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-sm font-medium text-brand-strong transition-colors hover:bg-brand-soft"
-                  >
-                    <Download
-                      aria-hidden="true"
-                      className="nudge nudge-down size-4"
-                    />
-                    {
-                      dict.contact.resumeLanguages[
-                        resume.language as keyof typeof dict.contact.resumeLanguages
-                      ]
-                    }
-                  </a>
-                ))}
-              </div>
-              <ul className="flex items-center gap-2">
-                {socialLinks.map((link) => (
-                  <li key={link.key}>
-                    <a
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener me"
-                      aria-label={link.label}
-                      className="inline-flex size-11 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20"
-                    >
-                      <SocialIcon name={link.key} className="size-[1.1rem]" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <span
+              aria-hidden="true"
+              className="pop absolute top-[10%] right-[4%] size-3 rounded-full bg-signal ring-[3px] ring-background"
+            />
+          </figure>
+          <div>
+            <p className="text-lg font-semibold tracking-tight">
+              {siteConfig.name}
+            </p>
+            <p className="text-muted-foreground">
+              {pick(siteConfig.role, locale)}
+            </p>
+            <p className="text-muted-foreground">
+              {pick(siteConfig.location, locale)}
+            </p>
           </div>
         </div>
-      </Container>
-    </section>
+      </Row>
+
+      <Row
+        node="latest"
+        nodeY="calc(clamp(1.75rem, 5.5vw, 3.25rem) * 0.625 - 0.34375rem)"
+      >
+        <div className="flex flex-wrap items-center gap-2">
+          <a
+            href={`mailto:${siteConfig.email}`}
+            className="link text-[clamp(1.75rem,5.5vw,3.25rem)] leading-tight font-semibold tracking-tight break-all hover:text-brand"
+          >
+            {siteConfig.email}
+          </a>
+          <CopyButton
+            value={siteConfig.email}
+            label={dict.contact.copy}
+            copiedLabel={dict.contact.copied}
+            className="border bg-surface text-muted-foreground hover:border-brand hover:text-brand"
+          />
+        </div>
+      </Row>
+
+      <Row className="mt-12">
+        <div className="grid gap-10 sm:grid-cols-2">
+          <div>
+            <h3 className="eyebrow">{dict.contact.resumes}</h3>
+            <ul className="mt-3 divide-y border-y">
+              {siteConfig.resumes.map((resume) => (
+                <li key={resume.language}>
+                  <a
+                    href={resume.href}
+                    download={resume.filename}
+                    type="application/pdf"
+                    hrefLang={resume.language}
+                    className="group flex items-center gap-3 py-3 transition-colors hover:text-brand"
+                  >
+                    <FilePdf
+                      aria-hidden="true"
+                      className="size-5 text-muted-foreground group-hover:text-brand"
+                    />
+                    <span className="flex-1">
+                      {
+                        dict.contact.resumeLanguages[
+                          resume.language as keyof typeof dict.contact.resumeLanguages
+                        ]
+                      }
+                    </span>
+                    <span className="font-mono text-xs text-muted-foreground">
+                      PDF
+                    </span>
+                    <DownloadSimple
+                      aria-hidden="true"
+                      className="size-4 text-muted-foreground transition-transform group-hover:translate-y-0.5 group-hover:text-brand"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="eyebrow">{dict.contact.elsewhere}</h3>
+            <ul className="mt-3 divide-y border-y">
+              {socialLinks.map((link) => (
+                <li key={link.key}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener me"
+                    className="group flex items-center gap-3 py-3 transition-colors hover:text-brand"
+                  >
+                    <SocialIcon
+                      name={link.key}
+                      className="size-4 text-muted-foreground group-hover:text-brand"
+                    />
+                    <span className="flex-1">{link.label}</span>
+                    <span className="hidden min-w-0 truncate font-mono text-xs text-muted-foreground lg:inline">
+                      {link.href
+                        .replace(/^https:\/\/(www\.)?/, "")
+                        .replace(/\/$/, "")}
+                    </span>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Row>
+    </Section>
   );
 }

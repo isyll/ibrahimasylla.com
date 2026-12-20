@@ -1,67 +1,71 @@
 import type { Localized } from "@/i18n/localized";
 
+import type { TechKey } from "./tech";
+
 export interface SkillGroup {
   label: Localized;
-  items: Localized<string[]>;
   note?: Localized;
+  items: TechKey[];
 }
-
-const same = (items: string[]): Localized<string[]> => ({
-  en: items,
-  fr: items,
-});
 
 export const skillGroups: SkillGroup[] = [
   {
     label: { en: "Mobile", fr: "Mobile" },
-    items: same(["Flutter", "Dart", "Android", "iOS"]),
+    note: {
+      en: "Android and iOS apps, one codebase.",
+      fr: "Applications Android et iOS, un seul code.",
+    },
+    items: ["flutter", "dart", "android", "ios"],
   },
   {
     label: { en: "Web", fr: "Web" },
-    items: same(["Next.js", "React", "TypeScript", "Angular", "Tailwind CSS"]),
+    items: ["nextjs", "react", "typescript", "angular", "tailwind"],
   },
   {
     label: { en: "Back end", fr: "Back-end" },
-    items: same([
-      "Go",
-      "Gin",
-      "Spring Boot",
-      "Java",
-      "Node.js",
-      "Express",
-      "Django",
-      "Laravel",
-      "REST",
-      "gRPC",
-    ]),
+    items: [
+      "go",
+      "gin",
+      "springboot",
+      "java",
+      "nodejs",
+      "express",
+      "django",
+      "laravel",
+      "rest",
+      "grpc",
+    ],
   },
   {
     label: { en: "Data", fr: "Données" },
-    items: same(["PostgreSQL", "MySQL", "Redis"]),
     note: {
-      en: "modeling, indexing, query tuning",
-      fr: "modélisation, index, optimisation de requêtes",
+      en: "Data modeling, indexing, query optimization.",
+      fr: "Modélisation, indexation, optimisation de requêtes.",
     },
+    items: ["postgresql", "mysql", "redis"],
   },
   {
-    label: { en: "Delivery", fr: "Livraison" },
-    items: {
-      en: ["Automated tests", "Code review", "GitHub Actions", "Docker", "Git"],
-      fr: [
-        "Tests automatisés",
-        "Revue de code",
-        "GitHub Actions",
-        "Docker",
-        "Git",
-      ],
+    label: { en: "Design", fr: "Design" },
+    note: {
+      en: "Wireframes and interface prototypes.",
+      fr: "Maquettes et prototypes d’interface.",
     },
+    items: ["uxui", "figma"],
+  },
+  {
+    label: { en: "DevOps & quality", fr: "DevOps et qualité" },
+    note: {
+      en: "Including the review of AI-generated code.",
+      fr: "Y compris la revue du code généré par IA.",
+    },
+    items: ["docker", "githubactions", "cicd", "git", "tests", "review"],
   },
   {
     label: { en: "Systems", fr: "Systèmes" },
-    items: same(["Linux", "Nginx", "Apache", "Windows Server", "TCP/IP"]),
     note: {
-      en: "Active Directory, DNS, DHCP, GPO",
-      fr: "Active Directory, DNS, DHCP, GPO",
+      en: "Active Directory, DNS, DHCP, GPO.",
+      fr: "Active Directory, DNS, DHCP, GPO.",
     },
+    items: ["linux", "nginx", "apache", "windowsServer", "tcpip"],
   },
 ];

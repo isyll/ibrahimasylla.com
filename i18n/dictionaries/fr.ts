@@ -5,63 +5,72 @@ export const fr: Dictionary = {
     label: "Sections",
     menu: "Menu",
     home: "Accueil",
+    approach: "Approche",
     experience: "Expérience",
     work: "Projets",
-    skills: "Compétences",
-    education: "Formation",
+    stack: "Stack",
     contact: "Contact",
   },
   hero: {
-    intro:
-      "Je développe des applications mobiles et web, surtout en Flutter et Next.js, avec Go, Spring Boot ou Node.js côté serveur. J’ai commencé par l’administration réseaux et systèmes.",
-    portraitAlt: "Ibrahima Sylla",
+    statement:
+      "Applications mobiles et web en production pour la paie, la santé et le secteur pétrolier. Flutter et Next.js, avec Go, Spring Boot ou Node.js côté serveur. Parcours initial en administration réseaux et systèmes.",
     resume: "Télécharger le CV",
-    contact: "Contact",
+    resumeMeta: "PDF · 1 page",
+    portraitAlt: "Portrait d’Ibrahima Sylla",
     facts: {
       based: "Basé à",
-      basedValue: "Dakar, Sénégal",
-      main: "Mobile et web",
-      mainValue: "Flutter, Next.js",
+      basedValue: "Sicap Mbao, Dakar, Sénégal",
+      main: "Stack principale",
       server: "Côté serveur",
-      serverValue: "Go, Spring Boot, Node.js",
       languages: "Langues",
-      languagesValue: "Français, wolof, anglais",
+      languagesValue: "Français · Wolof · Anglais",
     },
+  },
+  approach: {
+    title: "Approche",
+    lead: "Trois ans d’applications métier : paie, santé, secteur pétrolier.",
   },
   experience: {
     title: "Expérience",
   },
   work: {
     title: "Projets",
-    more: "Autres dépôts sur GitHub",
+    install: "Installer",
+    copy: "Copier",
+    copied: "Copié",
+    source: "Code source",
+    more: "Tous les dépôts sur GitHub",
   },
-  skills: {
-    title: "Compétences",
+  stack: {
+    title: "Stack",
   },
   education: {
     title: "Formation",
   },
   contact: {
     title: "Contact",
-    lead: "Pour un poste, une mission ou une question, le plus simple est de m’écrire.",
-    copy: "Copier",
-    copied: "Copié",
-    resume: "CV",
+    lead: "Postes et missions, à Dakar, à distance ou à l’étranger.",
+    copy: "Copier l’adresse",
+    copied: "Copiée",
+    resumes: "CV",
     resumeLanguages: {
-      fr: "Français",
-      en: "Anglais",
+      fr: "Version française",
+      en: "Version anglaise",
     },
+    elsewhere: "Ailleurs",
   },
   footer: {
-    backToTop: "Haut de page",
+    rights: "Tous droits réservés.",
+    backToTop: "Haut",
   },
+
   language: {
     label: "Langue",
   },
   meta: {
     title: "Ibrahima Sylla · Ingénieur logiciel, Flutter & Next.js",
     description:
-      "Ingénieur logiciel à Dakar, Sénégal. Applications mobiles et web avec Flutter, Next.js, Go, Spring Boot et Node.js.",
+      "Ingénieur logiciel à Dakar, Sénégal. Applications mobiles et web en production avec Flutter, Next.js, Go, Spring Boot et Node.js.",
     keywords: [
       "Ibrahima Sylla",
       "ingénieur logiciel",

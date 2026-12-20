@@ -15,11 +15,14 @@ export const siteConfig = {
   givenName: "Ibrahima",
   familyName: "Sylla",
   role: {
-    en: "Software engineer, mobile and web",
-    fr: "Ingénieur logiciel, mobile et web",
+    en: "Software Engineer · Mobile & Web",
+    fr: "Ingénieur logiciel · Mobile & Web",
   } as Localized,
   jobTitle: { en: "Software Engineer", fr: "Ingénieur logiciel" } as Localized,
-  location: { en: "Dakar, Senegal", fr: "Dakar, Sénégal" } as Localized,
+  location: {
+    en: "Sicap Mbao, Dakar, Senegal",
+    fr: "Sicap Mbao, Dakar, Sénégal",
+  } as Localized,
   url: normalizeUrl(
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ibrahimasylla.com",
   ),

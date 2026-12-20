@@ -1,122 +1,168 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Terminal } from "@phosphor-icons/react/dist/ssr";
 
-import { Section } from "@/components/layout/section";
+import { CopyButton } from "@/components/copy-button";
+import { Row, Section } from "@/components/layout/section";
+import { TechIcon, techLabel } from "@/components/tech";
 import { siteConfig } from "@/config/site";
-import type { Project } from "@/content/projects";
-import { projects } from "@/content/projects";
+import { featuredProject, projects } from "@/content/projects";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { pick } from "@/i18n/localized";
-import { cn } from "@/lib/utils";
 
-function Links({ project, strong }: { project: Project; strong?: boolean }) {
+function Featured({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+  const project = featuredProject;
+
   return (
-    <ul className="flex flex-wrap gap-2">
-      {project.links.map((link) => (
-        <li key={link.href}>
+    <Row
+      node="item"
+      aside={
+        <p className="eyebrow">
+          <span className="md:block">{project.year}</span>{" "}
+          <span className="md:block">{pick(project.category, locale)}</span>
+        </p>
+      }
+    >
+      <article>
+        <h3 className="font-mono text-xl leading-7 font-semibold">
+          {project.name}
+        </h3>
+        <p className="mt-2 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+          {pick(project.description, locale)}
+        </p>
+
+        <ul className="mt-4 grid max-w-3xl gap-x-6 gap-y-1.5 sm:grid-cols-3">
+          {pick(project.facts, locale).map((fact) => (
+            <li
+              key={fact}
+              className="relative pl-4 text-[0.9375rem] leading-snug before:absolute before:top-[0.6em] before:left-0 before:h-px before:w-2 before:bg-brand"
+            >
+              {fact.split(/(--[\w-]+)/).map((part) =>
+                part.startsWith("--") ? (
+                  <code
+                    key={part}
+                    className="font-mono text-[0.85em] whitespace-nowrap"
+                  >
+                    {part}
+                  </code>
+                ) : (
+                  part
+                ),
+              )}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <div className="flex h-11 max-w-full min-w-0 items-center gap-2 rounded-md border bg-surface pr-1 pl-3">
+            <Terminal
+              aria-hidden="true"
+              className="size-4 shrink-0 text-muted-foreground"
+            />
+            <span className="sr-only">{dict.work.install}</span>
+            <code className="truncate font-mono text-[0.8125rem]">
+              {project.install}
+            </code>
+            <CopyButton
+              value={project.install}
+              label={dict.work.copy}
+              copiedLabel={dict.work.copied}
+              className="text-muted-foreground hover:bg-muted hover:text-foreground"
+            />
+          </div>
           <a
-            href={link.href}
+            href={project.url}
             target="_blank"
             rel="noopener"
-            className={cn(
-              "group inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-sm font-medium transition-colors",
-              strong
-                ? "bg-foreground text-white hover:bg-brand-strong"
-                : "border bg-surface hover:border-foreground/40",
-            )}
+            className="group inline-flex h-11 items-center gap-1.5 rounded-md border bg-surface px-4 text-sm transition-colors hover:border-brand hover:text-brand"
           >
-            {link.label}
-            <ArrowUpRight aria-hidden="true" className="nudge size-4" />
+            {dict.work.source}
+            <ArrowUpRight
+              aria-hidden="true"
+              className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
           </a>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function Tags({ items }: { items: string[] }) {
-  return (
-    <ul className="flex flex-wrap gap-1.5">
-      {items.map((item) => (
-        <li key={item} className="tag">
-          {item}
-        </li>
-      ))}
-    </ul>
+          <a
+            href={project.packageUrl}
+            target="_blank"
+            rel="noopener"
+            className="group inline-flex h-11 items-center gap-2 rounded-md border bg-surface px-4 text-sm transition-colors hover:border-brand hover:text-brand"
+          >
+            <TechIcon name="dart" className="size-3.5" />
+            pub.dev
+            <ArrowUpRight
+              aria-hidden="true"
+              className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
+          </a>
+        </div>
+      </article>
+    </Row>
   );
 }
 
 export function Work({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
-    <Section id="work" title={dict.work.title}>
-      <div className="grid gap-5 md:grid-cols-2">
-        {projects.map((project) =>
-          project.facts ? (
-            <article
-              key={project.name}
-              className="card card-hover grid gap-8 p-6 sm:p-8 md:col-span-2 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:p-10"
+    <Section id="work" index="03" title={dict.work.title}>
+      <Featured locale={locale} dict={dict} />
+
+      <ul className="mt-14 md:mt-16">
+        {projects.map((project, index) => (
+          <li key={project.name} className="pb-8">
+            <Row
+              node="item"
+              delay={index * 0.06}
+              aside={<p className="eyebrow">{project.year}</p>}
             >
-              <div className="flex flex-col">
-                <p className="text-sm text-muted-foreground">{project.year}</p>
-                <h3 className="mt-2 text-2xl font-bold tracking-tight md:text-3xl">
-                  {project.name}
-                </h3>
-                <p className="mt-3 text-lg leading-relaxed text-muted-foreground">
-                  {pick(project.description, locale)}
-                </p>
-                <div className="mt-5">
-                  <Tags items={project.stack} />
-                </div>
-                <div className="mt-8 md:mt-auto md:pt-8">
-                  <Links project={project} strong />
-                </div>
-              </div>
-              <ol className="grid content-center gap-3 rounded-2xl bg-brand-soft p-5 sm:p-6">
-                {pick(project.facts, locale).map((fact, index) => (
-                  <li key={fact} className="flex items-baseline gap-4">
-                    <span className="text-sm font-semibold text-brand tabular-nums">
-                      0{index + 1}
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener"
+                className="group grid gap-x-6 gap-y-2 sm:grid-cols-[minmax(0,1fr)_auto]"
+              >
+                <div>
+                  <h3 className="flex items-center gap-2 text-lg leading-7 font-semibold transition-colors group-hover:text-brand">
+                    {project.name}
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand"
+                    />
+                  </h3>
+                  <p className="mt-0.5 leading-relaxed text-muted-foreground">
+                    <span className="text-foreground">
+                      {pick(project.category, locale)}
                     </span>
-                    <span>{fact}</span>
-                  </li>
-                ))}
-              </ol>
-            </article>
-          ) : (
-            <article
-              key={project.name}
-              className="card card-hover flex flex-col p-6 sm:p-7"
-            >
-              <div className="flex items-baseline justify-between gap-4">
-                <h3 className="text-xl font-semibold tracking-tight">
-                  {project.name}
-                </h3>
-                <span className="text-sm text-muted-foreground">
-                  {project.year}
-                </span>
-              </div>
-              <p className="mt-2 leading-relaxed text-muted-foreground">
-                {pick(project.description, locale)}
-              </p>
-              <div className="mt-4">
-                <Tags items={project.stack} />
-              </div>
-              <div className="mt-6 pt-1 md:mt-auto md:pt-6">
-                <Links project={project} />
-              </div>
-            </article>
-          ),
-        )}
-      </div>
-      <a
-        href={siteConfig.social.github}
-        target="_blank"
-        rel="noopener"
-        className="group mt-8 inline-flex items-center gap-1.5 font-medium text-brand"
-      >
-        <span className="link">{dict.work.more}</span>
-        <ArrowUpRight aria-hidden="true" className="nudge size-4" />
-      </a>
+                    {" · "}
+                    {pick(project.description, locale)}
+                  </p>
+                </div>
+                <ul className="flex items-center gap-3 self-center text-muted-foreground">
+                  {project.stack.map((key) => (
+                    <li key={key} title={techLabel(key, locale)}>
+                      <TechIcon name={key} className="size-4" />
+                      <span className="sr-only">{techLabel(key, locale)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </a>
+            </Row>
+          </li>
+        ))}
+      </ul>
+
+      <Row>
+        <a
+          href={siteConfig.social.github}
+          target="_blank"
+          rel="noopener"
+          className="group inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-brand"
+        >
+          {dict.work.more}
+          <ArrowUpRight
+            aria-hidden="true"
+            className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          />
+        </a>
+      </Row>
     </Section>
   );
 }

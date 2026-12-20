@@ -8,19 +8,23 @@ site built with Next.js and exported as plain HTML. Live at
 
 ## Overview
 
-A single-page site: experience, projects, skills, education and contact.
+A small, structured single-page site: a vertical timeline runs through every
+section, with real content only (experience, projects, code samples and
+technology logos) and a single portrait.
 
 - **Fully static**: exported to HTML/CSS/JS (`output: "export"`), deployable
   anywhere, with no server runtime.
 - **Bilingual**: English and French, served from separate, indexable URLs
   (`/en`, `/fr`) with a correct `<html lang>` and `hreflang` alternates.
-- **Downloadable résumés** in both languages.
+- **Light & dark themes**: system-aware, with no flash on load.
+- **Concrete content**: a real before/after sample from `dart_modernize`,
+  technology logos from Simple Icons, downloadable résumés.
 - **SEO-complete**: per-locale metadata and keywords, canonical links,
   sitemap, robots, web manifest, JSON-LD (`Person`, `WebSite`,
   `ProfilePage`), generated OpenGraph images and a full favicon set.
-- **Accessible**: semantic HTML, keyboard-friendly, fully readable without
-  JavaScript.
-- **No web fonts**: the system font stack.
+- **Accessible & resilient**: keyboard-friendly, reduced-motion aware, and
+  fully readable without JavaScript.
+- **Open typefaces**: Source Sans 3 and JetBrains Mono.
 
 ## Tech stack
 
@@ -29,7 +33,8 @@ A single-page site: experience, projects, skills, education and contact.
 | Framework       | Next.js 16 (App Router, static export)                         |
 | Language        | TypeScript 7 (strict)                                          |
 | Styling         | Tailwind CSS v4                                                |
-| Icons           | Lucide (interface), Simple Icons (brand logos)                 |
+| Icons           | Phosphor (interface), Simple Icons (technology logos)          |
+| Theming         | next-themes                                                    |
 | Analytics       | Vercel Analytics & Speed Insights, Google Analytics (optional) |
 | Tooling         | Biome, cspell, markdownlint, Vitest                            |
 | Package manager | pnpm 12 on Node 26 (LTS)                                       |
@@ -76,11 +81,11 @@ configuration.
 
 ```text
 app/            App Router; localized routes live under app/[lang]
-components/     sections and layout
-content/        structured data: experience, projects, education, skills
+components/     sections, layout, brand mark, interactive pieces
+content/        structured data: experience, projects, education, skills, tech
 i18n/           locale config, dictionaries (en/fr), helpers
 config/         site-wide configuration (env-driven)
-lib/            metadata, utilities
+lib/            fonts, metadata, syntax highlighting, utilities
 public/         portrait, icons, résumés
 tests/          Vitest + Testing Library specs
 ```
@@ -100,15 +105,19 @@ by Git hooks (Husky, commitlint, lint-staged).
 - **Bilingual by construction**: every user-facing string lives in
   `i18n/dictionaries/{en,fr}.ts` or as a `Localized<T>` value in `content/`.
   `en.ts` is the typed source of truth; `fr.ts` must match its shape.
-- **Server components by default**: `"use client"` only for the header
-  navigation and the copy button.
+- **Server components by default**: `"use client"` only for interactive
+  pieces (theme, navigation, copy buttons, code sample, scroll reveal).
 - **Static-export safe**: no server actions or runtime APIs; routes that
   generate files use `export const dynamic = "force-static"`.
-- **Design**: light theme only, system font, one teal accent.
-- **Motion**: a few CSS animations (hero reveal, timeline filled on scroll,
-  hover states), all disabled under `prefers-reduced-motion`.
-- **Favicon**: the `terminal` glyph from [Lucide](https://lucide.dev)
-  (ISC License) on a teal tile.
+- **Technologies are data**: add a logo once in `content/tech.ts` and refer to
+  it by key everywhere else.
+- **Motion is functional**: the timeline fills as you read (CSS scroll-driven
+  animations, progressive enhancement), sections reveal once, the navigation
+  tracks the current section. Everything respects `prefers-reduced-motion`
+  and the page is complete without JavaScript.
+- **Design**: off-white and deep navy, one teal accent, orange reserved for
+  the most recent item. Hairlines, a strict grid, no stock or generated
+  imagery, no gradients.
 
 ## Deployment
 

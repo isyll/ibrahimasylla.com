@@ -4,8 +4,10 @@ import { buildJsonLd } from "@/components/json-ld";
 import { siteConfig } from "@/config/site";
 import { education } from "@/content/education";
 import { experiences } from "@/content/experience";
-import { projects } from "@/content/projects";
+import { principles } from "@/content/principles";
+import { featuredProject, projects } from "@/content/projects";
 import { skillGroups } from "@/content/skills";
+import { tech } from "@/content/tech";
 import { locales } from "@/i18n/config";
 import { pick } from "@/i18n/localized";
 
@@ -38,26 +40,40 @@ describe("content integrity", () => {
     expect([...ends].sort().reverse()).toEqual(ends);
   });
 
-  it("projects have a description and absolute https links", () => {
-    for (const project of projects) {
-      expect(project.links.length).toBeGreaterThan(0);
-      for (const link of project.links) {
-        expect(link.href).toMatch(/^https:\/\//);
-      }
+  it("projects link to absolute https URLs", () => {
+    for (const project of [featuredProject, ...projects]) {
+      expect(project.url).toMatch(/^https:\/\//);
       for (const locale of locales) {
         expect(project.description[locale]).toBeTruthy();
+        expect(project.category[locale]).toBeTruthy();
       }
+    }
+    expect(featuredProject.packageUrl).toMatch(/^https:\/\/pub\.dev\//);
+  });
+
+  it("education, principles and skills are populated", () => {
+    expect(education.length).toBeGreaterThan(0);
+    expect(principles).toHaveLength(4);
+    expect(skillGroups.every((group) => group.items.length > 0)).toBe(true);
+  });
+
+  it("every referenced technology is defined and has a visual", () => {
+    const used = [
+      ...experiences.flatMap((item) => item.stack),
+      ...featuredProject.stack,
+      ...projects.flatMap((project) => project.stack),
+      ...skillGroups.flatMap((group) => group.items),
+    ];
+    for (const key of used) {
+      expect(tech).toHaveProperty(key);
+      const entry: (typeof tech)[keyof typeof tech] = tech[key];
+      expect("icon" in entry || "glyph" in entry).toBe(true);
     }
   });
 
-  it("education and skills are populated, without duplicates", () => {
-    expect(education.length).toBeGreaterThan(0);
+  it("no technology is listed twice in the same group", () => {
     for (const group of skillGroups) {
-      for (const locale of locales) {
-        const items = group.items[locale];
-        expect(items.length).toBeGreaterThan(0);
-        expect(new Set(items).size).toBe(items.length);
-      }
+      expect(new Set(group.items).size).toBe(group.items.length);
     }
   });
 

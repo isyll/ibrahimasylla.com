@@ -1,5 +1,7 @@
 import type { Localized } from "@/i18n/localized";
 
+import type { TechKey } from "./tech";
+
 export interface ExperienceProject {
   name: string;
   detail: Localized;
@@ -17,7 +19,7 @@ export interface Experience {
   context?: Localized;
   projects: ExperienceProject[];
   highlights: Localized<string[]>;
-  stack: string[];
+  stack: TechKey[];
 }
 
 export const experiences: Experience[] = [
@@ -57,10 +59,10 @@ export const experiences: Experience[] = [
         },
       },
       {
-        name: "1618",
+        name: "1618 Connect",
         detail: {
-          en: "Business application, built end to end.",
-          fr: "Application métier, de bout en bout.",
+          en: "All-in-one platform for entrepreneurs and small businesses: online sales, bookings, payments and customer relations.",
+          fr: "Plateforme tout-en-un pour entrepreneurs et petites entreprises : vente en ligne, réservations, paiements et relation client.",
         },
       },
     ],
@@ -75,13 +77,13 @@ export const experiences: Experience[] = [
       ],
     },
     stack: [
-      "Flutter",
-      "Next.js",
-      "TypeScript",
-      "Django",
-      "PostgreSQL",
-      "Docker",
-      "GitHub Actions",
+      "flutter",
+      "nextjs",
+      "typescript",
+      "django",
+      "postgresql",
+      "docker",
+      "githubactions",
     ],
   },
   {
@@ -116,7 +118,7 @@ export const experiences: Experience[] = [
         "Gabarits d’e-mails transactionnels avec React Email ; sites vitrines Next.js, Strapi et WordPress.",
       ],
     },
-    stack: ["Next.js", "React", "Strapi", "WordPress"],
+    stack: ["nextjs", "react", "strapi", "wordpress"],
   },
   {
     company: "KATI360",
@@ -153,7 +155,7 @@ export const experiences: Experience[] = [
       en: ["React interfaces, back end with Node.js and Express."],
       fr: ["Interfaces React, back-end Node.js et Express."],
     },
-    stack: ["React", "Node.js", "Express", "Laravel"],
+    stack: ["react", "nodejs", "express", "laravel"],
   },
   {
     company: "Groupe Sonatel",
@@ -177,6 +179,6 @@ export const experiences: Experience[] = [
         "Applications internes en architecture microservices REST, interfaces Angular.",
       ],
     },
-    stack: ["Laravel", "Symfony", "Angular"],
+    stack: ["laravel", "symfony", "angular"],
   },
 ];

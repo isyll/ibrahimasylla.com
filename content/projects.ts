@@ -1,78 +1,80 @@
 import type { Localized } from "@/i18n/localized";
 
-export interface ProjectLink {
-  label: string;
-  href: string;
-}
+import type { TechKey } from "./tech";
 
 export interface Project {
   name: string;
+  url: string;
   year: string;
+  category: Localized;
   description: Localized;
-  links: ProjectLink[];
-  stack: string[];
-  facts?: Localized<string[]>;
+  stack: TechKey[];
 }
+
+export interface FeaturedProject extends Project {
+  packageUrl: string;
+  install: string;
+  facts: Localized<string[]>;
+}
+
+export const featuredProject: FeaturedProject = {
+  name: "dart_modernize",
+  url: "https://github.com/isyll/dart_modernize",
+  packageUrl: "https://pub.dev/packages/dart_modernize",
+  year: "2026",
+  category: { en: "Open source · CLI", fr: "Open source · CLI" },
+  description: {
+    en: "A command-line tool, published on pub.dev, that modernizes Dart and Flutter code without changing what it does.",
+    fr: "Un outil en ligne de commande, publié sur pub.dev, qui modernise du code Dart et Flutter sans changer son comportement.",
+  },
+  facts: {
+    en: [
+      "28 passes built on the official Dart analyzer",
+      "Any edit that introduces an error is rolled back",
+      "Project-wide check, backups and a --dry-run mode",
+    ],
+    fr: [
+      "28 passes fondées sur l’analyseur officiel de Dart",
+      "Toute modification qui introduit une erreur est annulée",
+      "Vérification du projet, sauvegardes et mode --dry-run",
+    ],
+  },
+  install: "dart pub global activate dart_modernize",
+  stack: ["dart", "flutter"],
+};
 
 export const projects: Project[] = [
   {
-    name: "dart_modernize",
+    name: "ibrahimasylla.com",
+    url: "https://github.com/isyll/ibrahimasylla.com",
     year: "2026",
+    category: { en: "Website", fr: "Site web" },
     description: {
-      en: "Command-line tool, published on pub.dev, that modernizes Dart and Flutter code without changing what it does.",
-      fr: "Outil en ligne de commande, publié sur pub.dev, qui modernise du code Dart et Flutter sans changer son comportement.",
+      en: "This site: static, bilingual, accessible, tested in CI.",
+      fr: "Ce site : statique, bilingue, accessible, testé en intégration continue.",
     },
-    facts: {
-      en: [
-        "28 passes built on the official Dart analyzer",
-        "Any edit that introduces an error is rolled back",
-        "Project-wide check, backups and a \u2011\u2011dry\u2011run mode",
-      ],
-      fr: [
-        "28 passes basées sur l’analyseur officiel de Dart",
-        "Toute modification qui introduit une erreur est annulée",
-        "Vérification du projet, sauvegardes et mode \u2011\u2011dry\u2011run",
-      ],
-    },
-    links: [
-      { label: "GitHub", href: "https://github.com/isyll/dart_modernize" },
-      { label: "pub.dev", href: "https://pub.dev/packages/dart_modernize" },
-    ],
-    stack: ["Dart", "Flutter"],
-  },
-  {
-    name: "VLSM Calculator",
-    year: "2024",
-    description: {
-      en: "IPv4 subnet planning with variable-length subnet masks.",
-      fr: "Plan d’adressage IPv4 par masques de sous-réseau de longueur variable.",
-    },
-    links: [
-      { label: "Site", href: "https://isyll.github.io/vlsmcalculator/" },
-      { label: "GitHub", href: "https://github.com/isyll/vlsmcalculator" },
-    ],
-    stack: ["React", "TypeScript"],
+    stack: ["nextjs", "typescript", "tailwind"],
   },
   {
     name: "Wave",
+    url: "https://github.com/isyll/wave",
     year: "2024",
+    category: { en: "Mobile app", fr: "Application mobile" },
     description: {
       en: "A rebuild of the Wave money-transfer app in Flutter.",
       fr: "Reconstruction de l’application de transfert d’argent Wave en Flutter.",
     },
-    links: [{ label: "GitHub", href: "https://github.com/isyll/wave" }],
-    stack: ["Flutter", "Dart"],
+    stack: ["flutter", "dart"],
   },
   {
-    name: "ibrahimasylla.com",
-    year: "2026",
+    name: "VLSM Calculator",
+    url: "https://github.com/isyll/vlsmcalculator",
+    year: "2024",
+    category: { en: "Network tool", fr: "Outil réseau" },
     description: {
-      en: "This site. Static, bilingual, tested in CI.",
-      fr: "Ce site. Statique, bilingue, testé en intégration continue.",
+      en: "IP address planning with variable-length subnet masks.",
+      fr: "Plan d’adressage IP par masques de sous-réseau de longueur variable.",
     },
-    links: [
-      { label: "GitHub", href: "https://github.com/isyll/ibrahimasylla.com" },
-    ],
-    stack: ["Next.js", "TypeScript"],
+    stack: ["react", "typescript"],
   },
 ];

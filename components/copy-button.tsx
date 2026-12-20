@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Copy } from "lucide-react";
+import { Check, Copy } from "@phosphor-icons/react/dist/ssr";
 import { useEffect, useState } from "react";
 
 import { cn } from "@/lib/utils";
@@ -33,21 +33,23 @@ export function CopyButton({
     }
   }
 
+  const Icon = copied ? Check : Copy;
+
   return (
     <button
       type="button"
       onClick={copy}
+      title={label}
       className={cn(
-        "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm transition-colors",
+        "inline-flex size-9 shrink-0 items-center justify-center rounded-md transition-colors",
         className,
       )}
     >
-      {copied ? (
-        <Check aria-hidden="true" className="size-4" />
-      ) : (
-        <Copy aria-hidden="true" className="size-4" />
-      )}
-      <span aria-live="polite">{copied ? copiedLabel : label}</span>
+      <Icon aria-hidden="true" className="size-4" />
+      <span className="sr-only">{label}</span>
+      <span aria-live="polite" className="sr-only">
+        {copied ? copiedLabel : ""}
+      </span>
     </button>
   );
 }

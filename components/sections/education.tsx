@@ -1,4 +1,4 @@
-import { Section } from "@/components/layout/section";
+import { Row, Section } from "@/components/layout/section";
 import { education } from "@/content/education";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
@@ -12,24 +12,25 @@ export function Education({
   dict: Dictionary;
 }) {
   return (
-    <Section
-      id="education"
-      title={dict.education.title}
-      className="pt-0 md:pt-0"
-    >
-      <ul className="grid gap-5 md:grid-cols-2">
-        {education.map((item) => (
-          <li key={item.degree.en} className="card p-6">
-            <p className="text-sm font-medium text-brand">{item.period}</p>
-            <h3 className="mt-2 text-lg leading-snug font-semibold">
-              {pick(item.degree, locale)}
-            </h3>
-            <p className="mt-1 text-muted-foreground">
-              {pick(item.school, locale)}
-            </p>
+    <Section id="education" index="05" title={dict.education.title}>
+      <ol className="space-y-7">
+        {education.map((item, index) => (
+          <li key={item.degree.en}>
+            <Row
+              node="item"
+              delay={index * 0.04}
+              aside={<p className="eyebrow">{item.period}</p>}
+            >
+              <h3 className="text-lg leading-7 font-semibold">
+                {pick(item.degree, locale)}
+              </h3>
+              <p className="text-muted-foreground">
+                {pick(item.school, locale)}
+              </p>
+            </Row>
           </li>
         ))}
-      </ul>
+      </ol>
     </Section>
   );
 }
