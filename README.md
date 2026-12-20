@@ -8,21 +8,23 @@ site built with Next.js and exported as plain HTML. Live at
 
 ## Overview
 
-A deliberately small, editorial single-page site: little copy, original
-illustrations, technology logos and a single portrait.
+A small, structured single-page site: a vertical timeline runs through every
+section, with real content only (experience, projects, code samples and
+technology logos) and a single portrait.
 
 - **Fully static**: exported to HTML/CSS/JS (`output: "export"`), deployable
   anywhere, with no server runtime.
 - **Bilingual**: English and French, served from separate, indexable URLs
   (`/en`, `/fr`) with a correct `<html lang>` and `hreflang` alternates.
 - **Light & dark themes**: system-aware, with no flash on load.
-- **Original artwork**: an isometric diagram (network, systems, interface),
-  project covers and a logo mark, all drawn as SVG in this repository.
-- **SEO-complete**: per-locale metadata, canonical links, sitemap, robots,
-  web manifest, JSON-LD, and generated OpenGraph images.
+- **Concrete content**: a real before/after sample from `dart_modernize`,
+  technology logos from Simple Icons, downloadable résumés.
+- **SEO-complete**: per-locale metadata and keywords, canonical links,
+  sitemap, robots, web manifest, JSON-LD (`Person`, `WebSite`,
+  `ProfilePage`), generated OpenGraph images and a full favicon set.
 - **Accessible & resilient**: keyboard-friendly, reduced-motion aware, and
   fully readable without JavaScript.
-- **Open typefaces**: Newsreader, Hanken Grotesk and JetBrains Mono.
+- **Open typefaces**: Source Sans 3 and JetBrains Mono.
 
 ## Tech stack
 
@@ -79,12 +81,12 @@ configuration.
 
 ```text
 app/            App Router; localized routes live under app/[lang]
-components/     sections, layout, illustrations, brand
+components/     sections, layout, brand mark, interactive pieces
 content/        structured data: experience, projects, education, skills, tech
 i18n/           locale config, dictionaries (en/fr), helpers
 config/         site-wide configuration (env-driven)
-lib/            fonts, metadata, isometric helpers, utilities
-public/         portrait, illustrations, icons, résumés
+lib/            fonts, metadata, syntax highlighting, utilities
+public/         portrait, icons, résumés
 tests/          Vitest + Testing Library specs
 ```
 
@@ -98,10 +100,24 @@ and a production build in CI. Commits follow
 [Conventional Commits](https://www.conventionalcommits.org) and are validated
 by Git hooks (Husky, commitlint, lint-staged).
 
-## AI agents
+## Conventions
 
-[`AGENTS.md`](./AGENTS.md) is the single source of truth for coding agents.
-`CLAUDE.md` and `.github/copilot-instructions.md` are symbolic links to it.
+- **Bilingual by construction**: every user-facing string lives in
+  `i18n/dictionaries/{en,fr}.ts` or as a `Localized<T>` value in `content/`.
+  `en.ts` is the typed source of truth; `fr.ts` must match its shape.
+- **Server components by default**: `"use client"` only for interactive
+  pieces (theme, navigation, copy buttons, code sample, scroll reveal).
+- **Static-export safe**: no server actions or runtime APIs; routes that
+  generate files use `export const dynamic = "force-static"`.
+- **Technologies are data**: add a logo once in `content/tech.ts` and refer to
+  it by key everywhere else.
+- **Motion is functional**: the timeline fills as you read (CSS scroll-driven
+  animations, progressive enhancement), sections reveal once, the navigation
+  tracks the current section. Everything respects `prefers-reduced-motion`
+  and the page is complete without JavaScript.
+- **Design**: off-white and deep navy, one teal accent, orange reserved for
+  the most recent item. Hairlines, a strict grid, no stock or generated
+  imagery, no gradients.
 
 ## Deployment
 
