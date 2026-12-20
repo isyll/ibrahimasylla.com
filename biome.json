@@ -20,9 +20,6 @@
       "trailingCommas": "all"
     }
   },
-  "css": {
-    "parser": { "tailwindDirectives": true }
-  },
   "linter": {
     "enabled": true,
     "domains": {
@@ -34,7 +31,9 @@
       "style": {
         "useImportType": {
           "level": "error",
-          "options": { "style": "separatedType" }
+          "options": {
+            "style": "separatedType"
+          }
         },
         "noUnusedTemplateLiteral": "error"
       },
@@ -43,17 +42,23 @@
         "noUnusedFunctionParameters": "error"
       },
       "nursery": {
-        "useSortedClasses": {
+        "useTailwindSortedClasses": {
           "level": "error",
-          "fix": "safe",
-          "options": { "functions": ["cn", "cva"] }
+          "fix": "safe"
         }
       }
     }
   },
   "assist": {
     "actions": {
-      "source": { "organizeImports": "on" }
+      "source": {
+        "organizeImports": "on"
+      }
     }
+  },
+  "tailwind": {
+    "stylesheet": "./app/globals.css",
+    "mergeFunctions": ["cn"],
+    "variantFunctions": ["cva"]
   }
 }

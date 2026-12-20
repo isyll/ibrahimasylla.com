@@ -64,7 +64,7 @@ export function About({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                 className="mt-0.5 size-5 shrink-0 text-brand"
               />
               <div>
-                <dt className="font-mono text-muted-foreground text-xs uppercase tracking-[0.14em]">
+                <dt className="font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase">
                   {label}
                 </dt>
                 <dd className="mt-1">{value}</dd>

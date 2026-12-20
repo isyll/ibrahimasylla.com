@@ -54,7 +54,7 @@ export function MobileNav({
               <a
                 href={item.href}
                 onClick={() => details.current?.removeAttribute("open")}
-                className="block rounded-md px-3 py-2 font-mono text-muted-foreground text-xs uppercase tracking-[0.14em] transition-colors hover:bg-muted hover:text-foreground"
+                className="block rounded-md px-3 py-2 font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase transition-colors hover:bg-muted hover:text-foreground"
               >
                 {item.label}
               </a>

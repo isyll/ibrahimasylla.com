@@ -31,7 +31,7 @@ export function Work({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                 <ProjectCoverArt cover={project.cover} />
               </div>
               <div className="flex flex-1 flex-col p-5">
-                <p className="font-mono text-muted-foreground text-xs uppercase tracking-[0.14em]">
+                <p className="font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase">
                   {pick(project.category, locale)} · {project.year}
                 </p>
                 <h3 className="mt-3 flex items-center justify-between gap-2 font-display text-2xl tracking-tight">
@@ -41,7 +41,7 @@ export function Work({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                     className="size-5 shrink-0 text-muted-foreground transition-colors group-hover:text-brand"
                   />
                 </h3>
-                <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {pick(project.description, locale)}
                 </p>
                 <ul className="mt-auto flex flex-wrap gap-2 pt-5">
@@ -61,7 +61,7 @@ export function Work({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         href={siteConfig.social.github}
         target="_blank"
         rel="noreferrer noopener"
-        className="group mt-8 inline-flex items-center gap-1.5 text-muted-foreground text-sm transition-colors hover:text-brand"
+        className="group mt-8 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-brand"
       >
         {dict.work.github}
         <ArrowUpRight

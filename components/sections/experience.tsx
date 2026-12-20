@@ -31,10 +31,10 @@ export function Experience({
                 index === 0 ? "bg-brand" : "bg-background",
               )}
             />
-            <p className="font-mono text-muted-foreground text-xs tabular-nums">
+            <p className="font-mono text-xs text-muted-foreground tabular-nums">
               {pick(item.period, locale)}
             </p>
-            <h3 className="mt-1.5 font-medium text-lg">
+            <h3 className="mt-1.5 text-lg font-medium">
               {pick(item.role, locale)}
               <span className="text-muted-foreground"> · </span>
               {item.url ? (
@@ -54,7 +54,7 @@ export function Experience({
                 <span className="text-muted-foreground">{item.company}</span>
               )}
             </h3>
-            <p className="mt-1 text-muted-foreground text-sm">
+            <p className="mt-1 text-sm text-muted-foreground">
               {pick(item.location, locale)}
               <span aria-hidden="true"> · </span>
               {pick(item.arrangement, locale)}

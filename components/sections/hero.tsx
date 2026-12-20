@@ -25,7 +25,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
       <Container className="grid items-center gap-14 py-14 md:grid-cols-[1.1fr_1fr] md:gap-6 md:py-20 lg:min-h-[calc(100svh-4rem)]">
         <div>
           <p
-            className="rise flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-muted-foreground text-xs uppercase tracking-[0.14em]"
+            className="rise flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase"
             style={delay(0)}
           >
             <MapPin aria-hidden="true" weight="light" className="size-4" />
@@ -61,7 +61,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           >
             <a
               href={`mailto:${siteConfig.email}`}
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-foreground px-5 font-medium text-background text-sm transition-opacity hover:opacity-85"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-medium text-background transition-opacity hover:opacity-85"
             >
               <EnvelopeSimple aria-hidden="true" className="size-4" />
               {dict.hero.email}
@@ -70,7 +70,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               href={pick(siteConfig.resume, locale)}
               target="_blank"
               rel="noreferrer noopener"
-              className="inline-flex h-11 items-center gap-1.5 rounded-full border px-5 font-medium text-sm transition-colors hover:border-brand hover:text-brand"
+              className="inline-flex h-11 items-center gap-1.5 rounded-full border px-5 text-sm font-medium transition-colors hover:border-brand hover:text-brand"
             >
               {dict.hero.resume}
               <ArrowUpRight aria-hidden="true" className="size-4" />

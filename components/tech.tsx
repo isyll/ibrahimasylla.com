@@ -72,7 +72,7 @@ export function TechChip({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border bg-surface px-2.5 py-1 text-muted-foreground text-xs",
+        "inline-flex items-center gap-1.5 rounded-full border bg-surface px-2.5 py-1 text-xs text-muted-foreground",
         className,
       )}
     >

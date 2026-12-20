@@ -20,7 +20,7 @@ intentionally small, calm, and structural. Keep it that way.
 - **Phosphor** (light weight) for interface icons, **Simple Icons** for
   technology logos, original SVG illustrations for everything else
 - **next-themes** for light/dark
-- **pnpm 12** as the package manager (pinned via `packageManager`), **Node 24**
+- **pnpm 12** as the package manager (pinned via `packageManager`), **Node 26** (LTS)
 - **Biome** for linting, formatting and import sorting
 - **Vitest** + Testing Library, **cspell**, **markdownlint**
 

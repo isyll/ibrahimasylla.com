@@ -48,7 +48,7 @@ export function SiteHeader({
             <a
               key={item.href}
               href={item.href}
-              className="font-mono text-muted-foreground text-xs uppercase tracking-[0.14em] transition-colors hover:text-foreground"
+              className="font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase transition-colors hover:text-foreground"
             >
               {item.label}
             </a>

@@ -35,7 +35,7 @@ export function Contact({ dict }: { dict: Dictionary }) {
                   href={link.href}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="inline-flex h-10 items-center gap-2 rounded-full border px-4 text-muted-foreground text-sm transition-colors hover:border-brand hover:text-brand"
+                  className="inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm text-muted-foreground transition-colors hover:border-brand hover:text-brand"
                 >
                   <SocialIcon name={link.key} className="size-4" />
                   {link.label}

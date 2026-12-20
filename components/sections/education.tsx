@@ -27,12 +27,12 @@ export function Education({
             key={item.degree.en}
             className="grid gap-x-8 gap-y-1 py-5 sm:grid-cols-[9rem_1fr]"
           >
-            <span className="font-mono text-muted-foreground text-xs tabular-nums sm:pt-1">
+            <span className="font-mono text-xs text-muted-foreground tabular-nums sm:pt-1">
               {pick(item.period, locale)}
             </span>
             <div>
               <p className="font-medium">{pick(item.degree, locale)}</p>
-              <p className="mt-0.5 text-muted-foreground text-sm">
+              <p className="mt-0.5 text-sm text-muted-foreground">
                 {item.school}
               </p>
             </div>

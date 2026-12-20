@@ -35,7 +35,7 @@ illustrations, technology logos and a single portrait.
 | Theming         | next-themes                                                    |
 | Analytics       | Vercel Analytics & Speed Insights, Google Analytics (optional) |
 | Tooling         | Biome, cspell, markdownlint, Vitest                            |
-| Package manager | pnpm 12 on Node 24                                             |
+| Package manager | pnpm 12 on Node 26 (LTS)                                       |
 
 ## Getting started
 

@@ -20,7 +20,7 @@ export function Stack({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             key={group.label.en}
             className="rounded-lg border bg-surface p-5"
           >
-            <h3 className="font-mono text-muted-foreground text-xs uppercase tracking-[0.14em]">
+            <h3 className="font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase">
               {pick(group.label, locale)}
             </h3>
             <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3.5">

@@ -17,10 +17,10 @@ export function SiteFooter({ dict }: { dict: Dictionary }) {
           <Monogram className="mt-0.5 size-8 shrink-0" />
           <div>
             <p className="text-sm">{dict.footer.colophon}</p>
-            <p className="mt-1 text-muted-foreground text-xs">
+            <p className="mt-1 text-xs text-muted-foreground">
               {dict.footer.typefaces}
             </p>
-            <p className="mt-1 font-mono text-muted-foreground text-xs">
+            <p className="mt-1 font-mono text-xs text-muted-foreground">
               © {year} {siteConfig.name}. {dict.footer.rights}
             </p>
           </div>
@@ -45,7 +45,7 @@ export function SiteFooter({ dict }: { dict: Dictionary }) {
           <span aria-hidden="true" className="h-4 w-px bg-border" />
           <a
             href="#top"
-            className="inline-flex items-center gap-1 font-mono text-muted-foreground text-xs uppercase tracking-wide transition-colors hover:text-foreground"
+            className="inline-flex items-center gap-1 font-mono text-xs tracking-wide text-muted-foreground uppercase transition-colors hover:text-foreground"
           >
             {dict.footer.backToTop}
             <ArrowUp aria-hidden="true" className="size-3.5" />
